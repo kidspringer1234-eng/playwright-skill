@@ -1,6 +1,6 @@
 ---
 name: client-prospector
-description: Find local businesses that have no website, verify it, build each one a complete single-page site, and generate the outreach, contract and invoice to sell it. Use when the user wants to find web design clients, prospect for local businesses without websites, build demo sites to pitch, or run a website-selling side business.
+description: Find local businesses that have no website, verify it, build each one a complete single-page site, and generate the outreach, contract and invoice to sell it. Also runs an AI voice agent that phones prospects who asked for a callback, or answers the phone as a receptionist for a paying client. Use when the user wants to find web design clients, prospect for local businesses without websites, build demo sites to pitch, run a website-selling side business, or give an agent a phone voice.
 ---
 
 **IMPORTANT - Path Resolution:**
@@ -106,7 +106,48 @@ light and dark themes, and a colour palette chosen from the business's trade.
 5. **Placeholders are a sales problem, not just a code problem.** Always report
    the placeholder checklist to the user after generating a site.
 
+## Voice agent
+
+The agent can also work the phone. Full setup, costs and provider notes are in
+`references/voice-agent.md` - read it before touching these scripts.
+
+Three modes, and **which one applies is a consent question, not a preference**:
+
+| Mode | Who dials | When to use it |
+| --- | --- | --- |
+| `receptionist` | The customer calls in | Answering the phone for a paying client. No consent issue. Recommend this first - it sells for $200-400/mo. |
+| `speed-to-lead` | You, after they asked | They replied, texted back, or filled in the form. Needs a consent record. |
+| cold outbound | You, uninvited | Gated behind an explicit override. Discourage it. |
+
+```bash
+node scripts/voice-setup.mjs --check                    # what is configured
+node scripts/voice-server.mjs --port 8787 --out ./out   # webhook, must be running
+node scripts/voice-setup.mjs --mode receptionist --in ./out/prospects.json --index 0 --owner "Manny"
+node scripts/voice-consent.mjs grant --phone N --level inbound-request --source "how you got permission"
+node scripts/voice-call.mjs --in ./out/prospects.json --all          # dry run
+node scripts/voice-call.mjs --in ./out/prospects.json --all --live   # actually dials
+node scripts/voice-log.mjs --sync --in ./out/prospects.json
+```
+
+Rules for the voice layer, on top of the ones above:
+
+6. **Never place a live call without the user saying so in this conversation.**
+   `voice-call.mjs` is dry-run by default. Keep it that way; show them the dry
+   run first, every time.
+7. **Never suggest bypassing the consent ledger.** If a number is blocked, the
+   answer is to obtain permission and record it, not to pass
+   `--override-consent`. Only mention that flag if the user asks about cold
+   calling, and tell them what the exposure is when you do.
+8. **The agent must always say it is an AI** when asked. Do not remove that
+   instruction from the prompts, and do not add a human name presented as a
+   real employee.
+9. **Recording is off by default** because many states require all-party
+   consent. Do not turn it on without telling the user why it matters.
+10. **Always run `--dry-run` on `voice-setup.mjs` first** and show the user the
+    prompt. It is the agent's entire behaviour, and it is worth reading.
+
 ## Reference
 
 - `references/playbook.md` - pricing, what to say, objections, delivery, legal notes
 - `references/deploy.md` - getting a demo online free, then onto the client's domain
+- `references/voice-agent.md` - voice setup, costs, the three modes, and the TCPA problem

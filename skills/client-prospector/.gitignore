@@ -3,3 +3,8 @@ seller.json
 
 # Generated prospect lists and client sites
 out/
+
+# Who you are allowed to call, and which assistant is deployed
+consent.json
+voice-config.json
+.env

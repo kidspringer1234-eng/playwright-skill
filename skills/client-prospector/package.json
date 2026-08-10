@@ -14,7 +14,13 @@
     "build-site": "node scripts/generate-site.mjs",
     "shots": "node scripts/screenshot-site.mjs",
     "outreach": "node scripts/outreach.mjs",
-    "pipeline": "node scripts/pipeline.mjs"
+    "pipeline": "node scripts/pipeline.mjs",
+    "voice:check": "node scripts/voice-setup.mjs --check",
+    "voice:server": "node scripts/voice-server.mjs",
+    "voice:setup": "node scripts/voice-setup.mjs",
+    "voice:consent": "node scripts/voice-consent.mjs",
+    "voice:call": "node scripts/voice-call.mjs",
+    "voice:log": "node scripts/voice-log.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0"

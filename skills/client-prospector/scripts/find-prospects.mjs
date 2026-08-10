@@ -28,7 +28,7 @@ ${c.bold('find-prospects')} - businesses in an area with no website
 
 Known niches: ${NICHE_KEYS.join(', ')}
 `);
-  process.exit(place ? 0 : 1);
+  process.exit(args.help ? 0 : 1);
 }
 
 const radius = Number(args.radius) || 15000;
