@@ -17,6 +17,13 @@ Made using Claude Code.
 - **Safe Cleanup** - Smart temp file management without race conditions
 - **Comprehensive Helpers** - Optional utility functions for common tasks
 
+## Included Skills
+
+| Skill | What it does |
+|---|---|
+| [`playwright-skill`](skills/playwright-skill/SKILL.md) | General-purpose browser automation — Claude writes and runs custom Playwright code for any browser task. |
+| [`website-prospector`](skills/website-prospector/SKILL.md) | Finds local businesses with no website, verifies the gap, builds a ready-to-sell demo site for each, and writes the outreach pack. |
+
 ## Installation
 
 This repository is structured as a [Claude Code Plugin](https://docs.claude.com/en/docs/claude-code/plugins) containing a skill. You can install it as either a **plugin** (recommended) or extract it as a **standalone skill**.
@@ -29,7 +36,9 @@ This repository uses the plugin format with a nested structure:
 playwright-skill/              # Plugin root
 ├── .claude-plugin/           # Plugin metadata
 └── skills/
-    └── playwright-skill/     # The actual skill
+    ├── playwright-skill/     # Browser automation skill
+    │   └── SKILL.md
+    └── website-prospector/   # Lead-gen skill (finds businesses with no website)
         └── SKILL.md
 ```
 
@@ -181,13 +190,21 @@ playwright-skill/
 │   ├── plugin.json          # Plugin metadata for distribution
 │   └── marketplace.json     # Marketplace configuration
 ├── skills/
-│   └── playwright-skill/    # The actual skill (Claude discovers this)
+│   ├── playwright-skill/    # Browser automation skill
+│   │   ├── SKILL.md         # What Claude reads
+│   │   ├── run.js           # Universal executor (proper module resolution)
+│   │   ├── package.json     # Dependencies & setup scripts
+│   │   ├── API_REFERENCE.md # Full Playwright API reference
+│   │   └── lib/
+│   │       └── helpers.js   # Optional utility functions
+│   └── website-prospector/  # Lead generation skill
 │       ├── SKILL.md         # What Claude reads
-│       ├── run.js           # Universal executor (proper module resolution)
-│       ├── package.json     # Dependencies & setup scripts
-│       └── lib/
-│           └── helpers.js   # Optional utility functions
-│       └── API_REFERENCE.md # Full Playwright API reference
+│       ├── pipeline.js      # End-to-end: find -> build -> pitch
+│       ├── prospect.js      # Find + verify + score leads
+│       ├── build.js         # Generate demo websites
+│       ├── outreach.js      # Generate outreach packs
+│       ├── test.js          # 45 offline tests
+│       └── lib/             # Sources, verification, scoring, generators
 ├── README.md                # This file - user documentation
 ├── CONTRIBUTING.md          # Contribution guidelines
 └── LICENSE                  # MIT License
