@@ -3,8 +3,18 @@
 Seven agents that take a rough feature idea to a verified implementation. Each one has a
 narrow job, a defined input, and a defined output that becomes the next one's input.
 
-Claude Code loads these automatically from `.claude/agents/`. Invoke one by name
-("use the researcher to look at ..."), or let Claude delegate based on the descriptions.
+## Install
+
+```
+/plugin marketplace add kidspringer1234-eng/playwright-skill
+/plugin install feature-dev-agents@playwright-skill
+```
+
+Run `/agents` to confirm all seven are listed. Invoke one by name ("use the researcher to
+look at ..."), or let Claude delegate based on the descriptions.
+
+To use them without the plugin system, copy `agents/*.md` into `~/.claude/agents/` for
+every project on your machine, or into a single project's `.claude/agents/`.
 
 ## The pipeline
 
