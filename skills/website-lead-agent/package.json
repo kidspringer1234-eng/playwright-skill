@@ -1,0 +1,28 @@
+{
+  "name": "website-lead-agent",
+  "version": "1.0.0",
+  "description": "Finds local businesses with no website, verifies the gap, builds a ready-to-sell site, and drafts the outreach.",
+  "author": "lackeyjb",
+  "main": "bin/agent.js",
+  "bin": {
+    "lead-agent": "bin/agent.js"
+  },
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "test": "node test/smoke.js"
+  },
+  "keywords": [
+    "claude-skill",
+    "lead-generation",
+    "local-seo",
+    "openstreetmap",
+    "website-builder"
+  ],
+  "dependencies": {
+    "playwright": "^1.57.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

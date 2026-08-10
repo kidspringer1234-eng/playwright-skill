@@ -17,9 +17,22 @@ Made using Claude Code.
 - **Safe Cleanup** - Smart temp file management without race conditions
 - **Comprehensive Helpers** - Optional utility functions for common tasks
 
+## Skills in this repository
+
+| Skill                                                       | What it does                                                                                                                                             |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`playwright-skill`](skills/playwright-skill/SKILL.md)       | General-purpose browser automation — Claude writes and runs custom Playwright code for any testing or automation task.                                     |
+| [`website-lead-agent`](skills/website-lead-agent/SKILL.md)   | Finds local businesses with no website, verifies the gap, builds each one a complete site, and drafts the outreach to sell it. Uses Playwright for previews. |
+
+Try the lead agent with no network access and no real businesses:
+
+```bash
+cd skills/website-lead-agent && npm install && node bin/agent.js demo --out /tmp/lead-demo
+```
+
 ## Installation
 
-This repository is structured as a [Claude Code Plugin](https://docs.claude.com/en/docs/claude-code/plugins) containing a skill. You can install it as either a **plugin** (recommended) or extract it as a **standalone skill**.
+This repository is structured as a [Claude Code Plugin](https://docs.claude.com/en/docs/claude-code/plugins) containing skills. You can install it as either a **plugin** (recommended) or extract the skills as **standalone skills**.
 
 ### Understanding the Structure
 
@@ -29,7 +42,9 @@ This repository uses the plugin format with a nested structure:
 playwright-skill/              # Plugin root
 ├── .claude-plugin/           # Plugin metadata
 └── skills/
-    └── playwright-skill/     # The actual skill
+    ├── playwright-skill/     # Browser automation skill
+    │   └── SKILL.md
+    └── website-lead-agent/   # Lead generation skill
         └── SKILL.md
 ```
 

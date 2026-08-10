@@ -34,3 +34,8 @@ screenshots/
 # Testing
 MANUAL_TEST.md
 TEST_PLAN.md
+
+# website-lead-agent output (real prospect data — never commit)
+leads-out/
+leads.json
+leads.csv

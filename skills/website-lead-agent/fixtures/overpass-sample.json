@@ -1,0 +1,232 @@
+{
+  "_comment": "Invented businesses with 555 numbers, shaped like real Overpass output. Used by `demo` so the pipeline can be exercised end to end without touching the network or generating a site for a real business. Includes records that SHOULD be filtered out (chain, existing website, unnamed, disused) to exercise the filter.",
+  "area": { "city": "Rivermont", "state": "IL", "country": "US" },
+  "center": { "lat": 39.78, "lon": -89.65 },
+  "elements": [
+    {
+      "type": "node",
+      "id": 1001,
+      "lat": 39.7822,
+      "lon": -89.6491,
+      "timestamp": "2025-04-11T14:02:31Z",
+      "tags": {
+        "name": "Delgado & Sons Plumbing",
+        "craft": "plumber",
+        "phone": "+1-217-555-0134",
+        "addr:housenumber": "418",
+        "addr:street": "West Adams Street",
+        "addr:city": "Rivermont",
+        "addr:state": "IL",
+        "addr:postcode": "62704",
+        "opening_hours": "Mo-Fr 07:00-17:00; Sa 08:00-12:00; Su off"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1002,
+      "lat": 39.7791,
+      "lon": -89.6533,
+      "timestamp": "2024-09-02T09:15:00Z",
+      "tags": {
+        "name": "Marisol's Hair Studio",
+        "shop": "hairdresser",
+        "phone": "217-555-0177",
+        "contact:facebook": "https://facebook.com/marisolshairstudio",
+        "addr:housenumber": "22",
+        "addr:street": "South Grand Avenue",
+        "addr:city": "Rivermont",
+        "addr:state": "IL",
+        "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-15:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1003,
+      "center": { "lat": 39.7768, "lon": -89.6472 },
+      "timestamp": "2025-01-20T18:44:10Z",
+      "tags": {
+        "name": "Cedar Fork Diner",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "phone": "(217) 555-0198",
+        "addr:housenumber": "1140",
+        "addr:street": "North Ninth Street",
+        "addr:city": "Rivermont",
+        "addr:state": "IL",
+        "opening_hours": "Mo-Su 06:00-14:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1004,
+      "lat": 39.7845,
+      "lon": -89.6588,
+      "timestamp": "2023-06-30T11:00:00Z",
+      "tags": {
+        "name": "Halverson Auto & Tire",
+        "shop": "car_repair",
+        "phone": "2175550143",
+        "email": "shop@halversonauto.example",
+        "addr:housenumber": "705",
+        "addr:street": "East Cook Street",
+        "addr:city": "Rivermont",
+        "addr:state": "IL",
+        "opening_hours": "Mo-Fr 08:00-17:30"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1005,
+      "lat": 39.7736,
+      "lon": -89.6605,
+      "timestamp": "2025-07-18T08:20:44Z",
+      "tags": {
+        "name": "Bright Meadow Family Dental",
+        "amenity": "dentist",
+        "healthcare": "dentist",
+        "phone": "+1 217 555 0161",
+        "addr:housenumber": "3300",
+        "addr:street": "Chatham Road",
+        "addr:city": "Rivermont",
+        "addr:state": "IL",
+        "addr:postcode": "62704",
+        "opening_hours": "Mo-Th 08:00-16:00; Fr 08:00-12:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1006,
+      "lat": 39.7902,
+      "lon": -89.6449,
+      "timestamp": "2024-11-05T13:37:02Z",
+      "tags": {
+        "name": "Ridgeline Lawn & Landscape",
+        "craft": "gardener",
+        "phone": "217.555.0122",
+        "addr:city": "Rivermont",
+        "addr:state": "IL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1007,
+      "lat": 39.7714,
+      "lon": -89.6398,
+      "timestamp": "2025-02-14T16:05:00Z",
+      "tags": {
+        "name": "The Copper Kettle Bakery",
+        "shop": "bakery",
+        "phone": "217-555-0109",
+        "contact:instagram": "https://instagram.com/copperkettlebakery",
+        "addr:housenumber": "88",
+        "addr:street": "Monroe Street",
+        "addr:city": "Rivermont",
+        "addr:state": "IL",
+        "opening_hours": "We-Su 07:00-14:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1008,
+      "lat": 39.7869,
+      "lon": -89.6702,
+      "timestamp": "2016-03-22T10:11:00Z",
+      "tags": {
+        "name": "Old Line Upholstery",
+        "craft": "upholsterer",
+        "shop": "furniture",
+        "addr:city": "Rivermont",
+        "addr:state": "IL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1009,
+      "lat": 39.7755,
+      "lon": -89.6521,
+      "timestamp": "2025-05-09T07:48:19Z",
+      "tags": {
+        "name": "Willow Creek Veterinary Clinic",
+        "amenity": "veterinary",
+        "phone": "(217) 555-0155",
+        "addr:housenumber": "512",
+        "addr:street": "Lincoln Avenue",
+        "addr:city": "Rivermont",
+        "addr:state": "IL",
+        "opening_hours": "Mo-Fr 08:00-18:00; Sa 09:00-13:00; Su off"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1010,
+      "lat": 39.7688,
+      "lon": -89.6570,
+      "timestamp": "2024-08-01T12:00:00Z",
+      "tags": {
+        "name": "Sanchez Sheet Metal & HVAC",
+        "craft": "hvac",
+        "phone": "217-555-0188",
+        "addr:housenumber": "2201",
+        "addr:street": "South Sixth Street",
+        "addr:city": "Rivermont",
+        "addr:state": "IL",
+        "opening_hours": "Mo-Fr 07:30-16:30"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2001,
+      "lat": 39.7801,
+      "lon": -89.6512,
+      "timestamp": "2025-03-01T10:00:00Z",
+      "tags": {
+        "name": "Northgate Coffee Roasters",
+        "amenity": "cafe",
+        "phone": "217-555-0170",
+        "website": "https://northgatecoffee.example",
+        "addr:city": "Rivermont",
+        "addr:state": "IL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2002,
+      "lat": 39.7830,
+      "lon": -89.6480,
+      "timestamp": "2025-03-14T10:00:00Z",
+      "tags": {
+        "name": "QuickLube Express",
+        "shop": "car_repair",
+        "brand": "QuickLube Express",
+        "brand:wikidata": "Q00000000",
+        "phone": "217-555-0166",
+        "addr:city": "Rivermont",
+        "addr:state": "IL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2003,
+      "lat": 39.7799,
+      "lon": -89.6600,
+      "timestamp": "2019-01-01T10:00:00Z",
+      "tags": {
+        "shop": "hairdresser",
+        "addr:city": "Rivermont"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2004,
+      "lat": 39.7760,
+      "lon": -89.6650,
+      "timestamp": "2021-05-01T10:00:00Z",
+      "tags": {
+        "name": "Anderson Shoe Repair",
+        "disused:shop": "shoe_repair",
+        "shop": "shoe_repair",
+        "addr:city": "Rivermont"
+      }
+    }
+  ]
+}
