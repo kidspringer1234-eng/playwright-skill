@@ -129,6 +129,31 @@ node scripts/voice-call.mjs --in ./out/prospects.json --all --live   # actually 
 node scripts/voice-log.mjs --sync --in ./out/prospects.json
 ```
 
+### Running the voice locally
+
+A fully self-hosted alternative to Vapi: local TTS (Piper), local STT
+(whisper.cpp), and Claude or Ollama, bridged to Twilio Media Streams. Setup,
+costs and limits are in `references/local-voice.md`.
+
+```bash
+node scripts/voice-local-check.mjs      # what is installed, how fast, and a sample to listen to
+node scripts/audio-selftest.mjs         # verify the DSP - run after touching lib/voice/audio.mjs
+node scripts/voice-local-server.mjs --port 8788 --mode receptionist --in ./out/prospects.json --index 0
+```
+
+The carrier is not optional - a phone call has to reach the phone network, so
+Twilio still carries the audio. "Local" means the intelligence is yours. Do not
+tell the user local means no telephony account.
+
+Advise localising **TTS first** (largest cost, smallest quality gap once audio
+is crushed to 8 kHz), **STT second** (audio never leaves their machine, which
+is a real selling point), and the **model last** - it is the cheapest part of a
+call and the one where quality matters most.
+
+Warn about model licences before recommending any voice cloning: XTTS-v2 and
+similar are non-commercial only. Piper (MIT) and Kokoro (Apache 2.0) are fine
+for paid work. Never clone a real person's voice without their written consent.
+
 Rules for the voice layer, on top of the ones above:
 
 6. **Never place a live call without the user saying so in this conversation.**

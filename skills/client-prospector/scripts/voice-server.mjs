@@ -14,11 +14,11 @@
  */
 
 import { createServer } from 'node:http';
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadLedger, markDoNotCall, saveLedger } from '../lib/consent.mjs';
 import { sendSms, toE164 } from '../lib/voice/twilio.mjs';
-import { c, parseArgs, writeFile } from '../lib/io.mjs';
+import { c, parseArgs } from '../lib/io.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const port = Number(args.port) || Number(process.env.PORT) || 8787;
@@ -33,8 +33,11 @@ if (!SECRET) {
   console.log(c.dim('Set it, and pass the same value to voice-setup.mjs, before exposing this publicly.\n'));
 }
 
+mkdirSync(resolve(outDir), { recursive: true });
+
 function logEvent(event) {
-  writeFile(logPath, existsSync(logPath) ? readFileSync(logPath, 'utf8') : '');
+  // Append only. Rewriting the whole file per event is both O(n^2) and a good
+  // way to lose the log to a crash midway through a write.
   appendFileSync(logPath, `${JSON.stringify({ at: new Date().toISOString(), ...event })}\n`);
 }
 

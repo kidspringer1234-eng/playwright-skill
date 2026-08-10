@@ -20,9 +20,13 @@
     "voice:setup": "node scripts/voice-setup.mjs",
     "voice:consent": "node scripts/voice-consent.mjs",
     "voice:call": "node scripts/voice-call.mjs",
-    "voice:log": "node scripts/voice-log.mjs"
+    "voice:log": "node scripts/voice-log.mjs",
+    "voice:local": "node scripts/voice-local-server.mjs",
+    "voice:local-check": "node scripts/voice-local-check.mjs",
+    "test:audio": "node scripts/audio-selftest.mjs"
   },
   "dependencies": {
-    "playwright": "^1.48.0"
+    "playwright": "^1.48.0",
+    "ws": "^8.21.3"
   }
 }
