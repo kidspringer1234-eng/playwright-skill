@@ -31,6 +31,10 @@ screenshots/
 .env
 .env.local
 
+# website-prospector run output (generated leads, sites, and outreach packs)
+out/
+skills/website-prospector/out/
+
 # Testing
 MANUAL_TEST.md
 TEST_PLAN.md

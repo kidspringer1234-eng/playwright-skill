@@ -1,0 +1,25 @@
+{
+  "name": "website-prospector",
+  "version": "1.0.0",
+  "description": "Finds local businesses with no website, verifies the gap, builds a ready-to-sell demo site for each, and writes the outreach pack",
+  "main": "pipeline.js",
+  "scripts": {
+    "prospect": "node prospect.js",
+    "build": "node build.js",
+    "outreach": "node outreach.js",
+    "pipeline": "node pipeline.js"
+  },
+  "keywords": [
+    "claude-skill",
+    "claude-code",
+    "lead-generation",
+    "local-seo",
+    "prospecting",
+    "web-design",
+    "small-business"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

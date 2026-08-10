@@ -5,15 +5,15 @@
     "email": "github@lackeyjb"
   },
   "metadata": {
-    "description": "Playwright browser automation skill for Claude Code",
-    "version": "1.0.0"
+    "description": "Playwright browser automation and website-prospecting skills for Claude Code",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "playwright-skill",
       "source": "./",
-      "description": "Claude Code Skill for general-purpose browser automation with Playwright. Claude autonomously writes and executes custom automation for testing pages, validating UX, and any browser task.",
-      "version": "4.1.0",
+      "description": "Two skills: Claude writes and executes custom Playwright browser automation, and website-prospector finds local businesses with no website, builds a demo site for each, and writes the pitch.",
+      "version": "4.2.0",
       "author": {
         "name": "lackeyjb"
       },
@@ -29,10 +29,23 @@
         "e2e",
         "web-testing",
         "automation",
-        "model-invoked"
+        "model-invoked",
+        "lead-generation",
+        "prospecting",
+        "local-seo",
+        "web-design"
       ],
       "category": "testing",
-      "tags": ["browser", "automation", "playwright", "testing", "e2e"]
+      "tags": [
+        "browser",
+        "automation",
+        "playwright",
+        "testing",
+        "e2e",
+        "lead-generation",
+        "prospecting",
+        "web-design"
+      ]
     }
   ]
 }
