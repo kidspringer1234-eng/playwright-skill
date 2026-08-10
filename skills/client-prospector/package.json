@@ -1,0 +1,22 @@
+{
+  "name": "client-prospector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find local businesses with no website, build them one, and pitch it.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "setup": "npm install && playwright install chromium",
+    "find": "node scripts/find-prospects.mjs",
+    "verify": "node scripts/verify-prospects.mjs",
+    "build-site": "node scripts/generate-site.mjs",
+    "shots": "node scripts/screenshot-site.mjs",
+    "outreach": "node scripts/outreach.mjs",
+    "pipeline": "node scripts/pipeline.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}

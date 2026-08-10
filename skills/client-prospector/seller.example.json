@@ -1,0 +1,10 @@
+{
+  "name": "Alex Rivera",
+  "business": "Rivera Web Studio",
+  "phone": "(555) 010-8899",
+  "email": "alex@riverawebstudio.com",
+  "price": 500,
+  "currency": "$",
+  "hosting": 45,
+  "demoBase": "https://demos.riverawebstudio.com"
+}

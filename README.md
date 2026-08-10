@@ -181,13 +181,18 @@ playwright-skill/
 │   ├── plugin.json          # Plugin metadata for distribution
 │   └── marketplace.json     # Marketplace configuration
 ├── skills/
-│   └── playwright-skill/    # The actual skill (Claude discovers this)
+│   ├── playwright-skill/    # The actual skill (Claude discovers this)
+│   │   ├── SKILL.md         # What Claude reads
+│   │   ├── run.js           # Universal executor (proper module resolution)
+│   │   ├── package.json     # Dependencies & setup scripts
+│   │   ├── lib/
+│   │   │   └── helpers.js   # Optional utility functions
+│   │   └── API_REFERENCE.md # Full Playwright API reference
+│   └── client-prospector/   # Local business prospecting & site generation
 │       ├── SKILL.md         # What Claude reads
-│       ├── run.js           # Universal executor (proper module resolution)
-│       ├── package.json     # Dependencies & setup scripts
-│       └── lib/
-│           └── helpers.js   # Optional utility functions
-│       └── API_REFERENCE.md # Full Playwright API reference
+│       ├── scripts/         # find, verify, generate, screenshot, outreach
+│       ├── lib/             # OSM access, niches, site & copy generation
+│       └── references/      # Sales playbook and deployment guide
 ├── README.md                # This file - user documentation
 ├── CONTRIBUTING.md          # Contribution guidelines
 └── LICENSE                  # MIT License
@@ -196,6 +201,31 @@ playwright-skill/
 ## Advanced Usage
 
 Claude will automatically load `API_REFERENCE.md` when needed for comprehensive documentation on selectors, network interception, authentication, visual regression testing, mobile emulation, performance testing, and debugging.
+
+## Bonus Skill: Client Prospector
+
+This repository also ships `skills/client-prospector`, a skill for finding local businesses that have no website, building each one a site, and generating the material to sell it.
+
+```
+You: Find plumbers without websites near Springfield, Illinois and build them sites
+```
+
+Claude will:
+
+1. **Find** businesses with no website on record via OpenStreetMap (open data, no API key)
+2. **Verify** each one with Playwright, dropping anyone who actually has a site
+3. **Build** a complete single-file website per prospect - hero, services, hours with a live open/closed badge, contact form, `LocalBusiness` JSON-LD, light and dark themes, colour palette chosen from the trade
+4. **Screenshot** each site on mobile and desktop for the pitch
+5. **Write** the outreach emails, call scripts, service agreement and invoice
+
+One command for the whole run:
+
+```bash
+cd skills/client-prospector && npm install
+node scripts/pipeline.mjs --place "Springfield, Illinois" --niche plumber --top 5 --demo
+```
+
+Generated sites leave uncheckable claims - reviews, ratings, years in business - as visible `data-todo` placeholders rather than inventing them. See `skills/client-prospector/references/playbook.md` for pricing, objection handling and the rules around cold contact.
 
 ## Dependencies
 

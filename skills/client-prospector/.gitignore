@@ -1,0 +1,5 @@
+# Your own details - contains your name, email, phone and pricing
+seller.json
+
+# Generated prospect lists and client sites
+out/
