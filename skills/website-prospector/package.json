@@ -1,0 +1,32 @@
+{
+  "name": "website-prospector",
+  "version": "1.0.0",
+  "description": "Find local businesses with no website, verify it in a real browser, generate a complete site for each, and produce the outreach to sell it.",
+  "main": "bin/prospect.js",
+  "bin": {
+    "prospect": "bin/prospect.js"
+  },
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "demo": "node bin/prospect.js build --in fixtures/sample-prospects.json --top 3 --out out-demo",
+    "test": "node test/smoke.js"
+  },
+  "keywords": [
+    "claude-skill",
+    "claude-code",
+    "lead-generation",
+    "prospecting",
+    "local-seo",
+    "website-generator",
+    "openstreetmap",
+    "playwright",
+    "model-invoked"
+  ],
+  "dependencies": {
+    "playwright": "^1.57.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

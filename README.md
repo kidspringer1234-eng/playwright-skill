@@ -17,6 +17,26 @@ Made using Claude Code.
 - **Safe Cleanup** - Smart temp file management without race conditions
 - **Comprehensive Helpers** - Optional utility functions for common tasks
 
+## Included Skills
+
+| Skill | What it does |
+| --- | --- |
+| [`playwright-skill`](skills/playwright-skill/SKILL.md) | General-purpose browser automation. Claude writes and runs custom Playwright code for any task. |
+| [`website-prospector`](skills/website-prospector/SKILL.md) | Finds local businesses with no website (via OpenStreetMap), verifies it in a real browser, generates a complete site for each, and drafts the outreach to sell it. |
+
+### website-prospector quick start
+
+```bash
+cd skills/website-prospector && npm run setup
+node bin/prospect.js run --location "Tulsa, OK" --category best_bets --top 5
+```
+
+Outputs scored leads (`out/prospects.csv`), a finished single-file website per
+lead (`out/sites/<slug>/index.html`) with desktop and mobile screenshots, and a
+per-lead outreach pack (`out/outreach/<slug>.txt`). See its
+[SKILL.md](skills/website-prospector/SKILL.md) for the rules it follows around
+verification, factual claims and cold-outreach compliance.
+
 ## Installation
 
 This repository is structured as a [Claude Code Plugin](https://docs.claude.com/en/docs/claude-code/plugins) containing a skill. You can install it as either a **plugin** (recommended) or extract it as a **standalone skill**.
@@ -29,7 +49,9 @@ This repository uses the plugin format with a nested structure:
 playwright-skill/              # Plugin root
 ├── .claude-plugin/           # Plugin metadata
 └── skills/
-    └── playwright-skill/     # The actual skill
+    ├── playwright-skill/     # Browser automation skill
+    │   └── SKILL.md
+    └── website-prospector/   # Lead-gen + site-generation skill
         └── SKILL.md
 ```
 
