@@ -45,4 +45,22 @@ async function fetchRetry(url, options = {}, cfg = {}) {
   throw new Error(`Request failed after ${retries} retries: ${url} — ${lastErr}`);
 }
 
-module.exports = { USER_AGENT, CONTACT, sleep, fetchRetry };
+/**
+ * 403/407 almost never comes from Nominatim or Overpass themselves — it comes
+ * from a proxy or firewall between you and them. Retrying will not help and
+ * the fix is completely different, so name the real cause.
+ * @param {number} status
+ * @param {string} host
+ * @returns {string} a hint to append to the error, or '' if not applicable
+ */
+function networkPolicyHint(status, host) {
+  if (status !== 403 && status !== 407) return '';
+  return (
+    `\n\n   This is almost certainly your network blocking ${host} — a corporate proxy,` +
+    `\n   VPN, or sandbox egress policy — rather than the service rejecting you.` +
+    `\n   Retrying will not help. Try a different network, or ask whoever runs the` +
+    `\n   proxy to allow ${host}.`
+  );
+}
+
+module.exports = { USER_AGENT, CONTACT, sleep, fetchRetry, networkPolicyHint };

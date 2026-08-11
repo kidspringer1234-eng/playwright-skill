@@ -1,7 +1,7 @@
 // overpass.js — query OpenStreetMap for local businesses in an area.
 
 const { CATEGORIES } = require('./categories');
-const { fetchRetry, sleep } = require('./http');
+const { fetchRetry, sleep, networkPolicyHint } = require('./http');
 
 // Mirrors are tried in order; the main instance is often busy.
 const MIRRORS = (process.env.OVERPASS_URLS ||
@@ -35,6 +35,7 @@ function buildQuery(categoryKeys, area) {
  */
 async function runQuery(query) {
   let lastErr;
+  let blocked = false;
   for (const url of MIRRORS) {
     try {
       console.error(`  → querying ${new URL(url).host}`);
@@ -49,6 +50,7 @@ async function runQuery(query) {
       );
       if (!res.ok) {
         lastErr = `HTTP ${res.status}`;
+        blocked = blocked || !!networkPolicyHint(res.status, new URL(url).host);
         continue;
       }
       const json = await res.json();
@@ -60,8 +62,10 @@ async function runQuery(query) {
     }
   }
   throw new Error(
-    `All Overpass mirrors failed (${lastErr}). If you are behind a restrictive network, ` +
-      `set OVERPASS_URLS to a reachable mirror.`
+    `All Overpass mirrors failed (${lastErr}).` +
+      (blocked
+        ? networkPolicyHint(403, 'the Overpass mirrors')
+        : ' Set OVERPASS_URLS to a reachable mirror if you know of one.')
   );
 }
 

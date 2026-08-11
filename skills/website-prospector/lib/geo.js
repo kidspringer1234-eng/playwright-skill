@@ -1,6 +1,6 @@
 // geo.js — turn a place name into coordinates using OSM Nominatim.
 
-const { sleep, fetchRetry } = require('./http');
+const { sleep, fetchRetry, networkPolicyHint } = require('./http');
 
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 
@@ -14,7 +14,12 @@ const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 async function geocode(query) {
   const url = `${NOMINATIM}?q=${encodeURIComponent(query)}&format=jsonv2&limit=1&addressdetails=1`;
   const res = await fetchRetry(url, { headers: { Accept: 'application/json' } }, { retries: 3, baseDelay: 2000 });
-  if (!res.ok) throw new Error(`Nominatim ${res.status} ${res.statusText} for "${query}"`);
+  if (!res.ok) {
+    throw new Error(
+      `Geocoding failed: ${res.status} ${res.statusText} for "${query}"` +
+        networkPolicyHint(res.status, 'nominatim.openstreetmap.org')
+    );
+  }
   const rows = await res.json();
   if (!rows.length) throw new Error(`Could not find a place called "${query}"`);
   const r = rows[0];
