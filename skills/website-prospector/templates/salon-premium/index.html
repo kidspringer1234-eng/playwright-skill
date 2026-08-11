@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Willow Lane Hair Studio — Hair Salon in Demo City, TX</title>
+<meta name="description" content="Willow Lane Hair Studio is an independent hair salon in Demo City. Unhurried appointments, honest advice, colour done properly. Call +1 555-0177 to book.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A2540'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' fill='%23EDEEEA' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Willow Lane Hair Studio — Hair Salon in Demo City, TX">
+<meta property="og:description" content="An independent hair salon in Demo City. Unhurried appointments, honest advice, colour done properly.">
+<meta name="theme-color" content="#7A2540">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Willow Lane Hair Studio","description":"Independent hair salon in Demo City, TX offering cutting, colour, balayage and treatments.","telephone":"+1 555-0177","email":"hello@example.invalid","address":{"@type":"PostalAddress","streetAddress":"88 Willow Ln","addressLocality":"Demo City","addressRegion":"TX","postalCode":"78702"},"geo":{"@type":"GeoCoordinates","latitude":30.2611,"longitude":-97.7288},"openingHours":["Tu-Sa 09:00-19:00"],"areaServed":"Demo City","priceRange":"$$","sameAs":["https://instagram.com/example-willowlane"]}
+</script>
+<style>
+/* ============================================================
+   WILLOW LANE HAIR STUDIO
+   Motif: the colourist's swatch ring. Every colour in this page
+   is a real hair tone, and the hero is a fan of them.
+   ============================================================ */
+
+/* ---------- tokens: light (default) ---------- */
+:root{
+  /* mineral neutrals — grey pulled slightly green, away from cream */
+  --ground:#EDEEEA;
+  --surface:#F7F7F4;
+  --surface-2:#E3E5DF;
+  --ink:#171A18;
+  --ink-2:#4C534D;
+  --ink-3:#868D87;
+  --line:#D5D8D1;
+  --line-strong:#B9BDB5;
+
+  --accent:#7A2540;
+  --accent-hover:#5E1B31;
+  --on-accent:#F7F7F4;
+
+  /* the swatch ring — real hair tones, the page's whole palette */
+  --tone-platinum:#DFDACF;
+  --tone-honey:#C9964A;
+  --tone-copper:#A65327;
+  --tone-mulberry:#7A2540;
+  --tone-espresso:#3B2A22;
+  --tone-ash:#8E958F;
+  --tone-jet:#1B1D1C;
+
+  --hero-ground:#1B1D1C;
+  --hero-ink:#EDEEEA;
+  --hero-ink-2:#A8AFA8;
+  --hero-line:#3A3F3B;
+
+  --field:#FFFFFF;
+  --shadow:0 1px 2px rgba(23,26,24,.04),0 12px 32px -12px rgba(23,26,24,.16);
+
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Charter,Georgia,'Times New Roman',serif;
+  --sans:'Helvetica Neue',Helvetica,'Segoe UI',system-ui,Arial,sans-serif;
+
+  --measure:64ch;
+  --wrap:1180px;
+  --gutter:clamp(20px,5vw,64px);
+}
+
+/* ---------- tokens: dark (system default, no stamp) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#131614;
+    --surface:#1A1E1B;
+    --surface-2:#232823;
+    --ink:#ECEEE9;
+    --ink-2:#AEB5AE;
+    --ink-3:#7C837D;
+    --line:#2C312D;
+    --line-strong:#3E443F;
+
+    --accent:#D2748D;
+    --accent-hover:#E08FA4;
+    --on-accent:#1B1416;
+
+    --hero-ground:#0E100F;
+    --hero-ink:#ECEEE9;
+    --hero-ink-2:#9AA19A;
+    --hero-line:#2C312D;
+
+    --field:#1F241F;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);
+  }
+}
+/* ---------- tokens: dark (explicit toggle) ---------- */
+:root[data-theme="dark"]{
+  --ground:#131614;
+  --surface:#1A1E1B;
+  --surface-2:#232823;
+  --ink:#ECEEE9;
+  --ink-2:#AEB5AE;
+  --ink-3:#7C837D;
+  --line:#2C312D;
+  --line-strong:#3E443F;
+
+  --accent:#D2748D;
+  --accent-hover:#E08FA4;
+  --on-accent:#1B1416;
+
+  --hero-ground:#0E100F;
+  --hero-ink:#ECEEE9;
+  --hero-ink-2:#9AA19A;
+  --hero-line:#2C312D;
+
+  --field:#1F241F;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink-2);
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  color:var(--ink);
+  font-weight:400;
+  line-height:1.06;
+  letter-spacing:-.022em;
+  text-wrap:balance;
+  margin:0;
+}
+h1{font-size:clamp(2.7rem,7vw,5.4rem)}
+h2{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+h3{font-size:clamp(1.35rem,2vw,1.7rem);letter-spacing:-.015em}
+h4{font-size:1.1rem;letter-spacing:-.01em}
+p{margin:0}
+
+.u-label{
+  font-family:var(--sans);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0;
+}
+.u-measure{max-width:var(--measure)}
+.u-lede{font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.55;color:var(--ink-2)}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.band{padding-block:clamp(64px,10vw,132px)}
+.band--surface{background:var(--surface)}
+
+/* a hair-tone chip: the page's section marker, in place of a number */
+.chip{
+  width:11px;height:11px;border-radius:50%;
+  display:inline-block;flex:none;
+  box-shadow:0 0 0 1px rgba(128,128,128,.28) inset;
+}
+.chip--platinum{background:var(--tone-platinum)}
+.chip--honey{background:var(--tone-honey)}
+.chip--copper{background:var(--tone-copper)}
+.chip--mulberry{background:var(--tone-mulberry)}
+.chip--espresso{background:var(--tone-espresso)}
+.chip--ash{background:var(--tone-ash)}
+
+.marker{display:flex;align-items:center;gap:11px;margin-bottom:22px}
+
+/* editable placeholder: reads as a field to fill, not as broken copy */
+.tbc{
+  color:var(--ink);
+  border-bottom:1px dashed var(--line-strong);
+  padding-bottom:1px;
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--sans);font-size:.82rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  padding:1.05em 1.9em;border:1px solid transparent;border-radius:2px;
+  background:var(--accent);color:var(--on-accent);
+  text-decoration:none;cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn:hover{background:var(--accent-hover)}
+.btn--line{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn--line:hover{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.btn--onhero{background:transparent;color:var(--hero-ink);border-color:var(--hero-line)}
+.btn--onhero:hover{background:var(--hero-ink);color:var(--hero-ground);border-color:var(--hero-ink)}
+.btn--wide{width:100%}
+
+.skip{position:absolute;left:-9999px;background:var(--ink);color:var(--ground);padding:12px 18px;z-index:300}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- header ---------- */
+.masthead{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb,var(--ground) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.masthead__in{display:flex;align-items:center;gap:24px;min-height:70px}
+.wordmark{
+  font-family:var(--serif);font-size:1.22rem;letter-spacing:-.01em;
+  color:var(--ink);text-decoration:none;line-height:1;
+  display:flex;align-items:center;gap:11px;
+}
+.wordmark .chip{width:9px;height:9px}
+.nav{margin-left:auto;display:none;gap:30px}
+.nav a{
+  font-size:.76rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-2);text-decoration:none;transition:color .16s ease;
+}
+.nav a:hover{color:var(--ink)}
+.masthead .btn{padding:.8em 1.4em;font-size:.72rem}
+@media(min-width:940px){.nav{display:flex}}
+@media(max-width:939px){.masthead__cta{margin-left:auto}}
+
+/* ---------- hero: the swatch ring ---------- */
+.hero{
+  background:var(--hero-ground);
+  color:var(--hero-ink-2);
+  position:relative;
+  overflow:hidden;
+}
+.hero__in{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(48px,7vw,72px);
+  align-items:center;
+  padding-block:clamp(64px,9vw,102px);
+}
+@media(min-width:940px){
+  .hero__in{grid-template-columns:1.05fr .95fr}
+}
+.hero h1{color:var(--hero-ink)}
+.hero__kicker{
+  display:flex;align-items:center;gap:12px;
+  font-size:.7rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--hero-ink-2);margin-bottom:30px;
+}
+.hero__rule{height:1px;width:52px;background:var(--hero-line)}
+.hero p{color:var(--hero-ink-2);max-width:46ch;margin-top:26px;font-size:1.12rem}
+.hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero__meta{
+  display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:44px;
+  padding-top:24px;border-top:1px solid var(--hero-line);
+  font-size:.8rem;letter-spacing:.03em;
+}
+.hero__meta a{color:var(--hero-ink);text-decoration:none;border-bottom:1px solid var(--hero-line)}
+
+/* the fan itself */
+.ring{
+  position:relative;
+  aspect-ratio:1/1;
+  max-width:440px;
+  width:100%;
+  margin-inline:auto;
+}
+.ring__chip{
+  position:absolute;
+  left:50%;bottom:9%;
+  width:54px;height:68%;
+  margin-left:-27px;
+  border-radius:27px;
+  transform-origin:50% 100%;
+  transform:rotate(0deg);
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.75);
+}
+.ring__hub{
+  position:absolute;left:50%;bottom:9%;
+  width:30px;height:30px;margin-left:-15px;margin-bottom:-15px;
+  border-radius:50%;
+  background:var(--hero-ground);
+  box-shadow:0 0 0 1px var(--hero-line), 0 0 0 7px var(--hero-ground);
+  z-index:5;
+}
+.ring-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:20px}
+.ring__caption{
+  text-align:center;font-size:.68rem;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--hero-ink-2);max-width:46ch;line-height:1.9;
+}
+/* load sequence: the ring fans open */
+@media (prefers-reduced-motion:no-preference){
+  .ring__chip{
+    transform:rotate(0deg) translateY(14px);
+    opacity:0;
+    transition:transform .95s cubic-bezier(.16,.84,.32,1),opacity .5s ease;
+    transition-delay:calc(var(--i) * 70ms + 150ms);
+  }
+  .ring.is-open .ring__chip{transform:rotate(var(--a)) translateY(0);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .ring__chip{transform:rotate(var(--a))}
+}
+
+/* ---------- positioning strip ---------- */
+.creed{display:grid;gap:clamp(32px,4vw,52px);grid-template-columns:1fr}
+@media(min-width:800px){.creed{grid-template-columns:repeat(3,1fr)}}
+.creed__item{display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid var(--line)}
+.creed__item h3{font-size:1.28rem}
+
+/* ---------- service menu ---------- */
+.menu{display:grid;gap:clamp(40px,5vw,64px);grid-template-columns:1fr}
+@media(min-width:900px){.menu{grid-template-columns:minmax(0,26ch) minmax(0,1fr)}}
+.menu__list{display:flex;flex-direction:column;gap:2px}
+.menu__group{
+  font-size:.7rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--ink-3);margin:34px 0 14px;display:flex;align-items:center;gap:10px;
+}
+.menu__group:first-child{margin-top:0}
+.svc{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:baseline;
+  gap:6px 14px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.svc__name{font-family:var(--serif);font-size:1.2rem;color:var(--ink);line-height:1.25}
+.svc__note{grid-column:1/-1;font-size:.9rem;color:var(--ink-3);line-height:1.5;max-width:52ch}
+.svc__price{
+  font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--ink);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.svc__price small{font-weight:400;color:var(--ink-3);font-size:.78rem;letter-spacing:.05em}
+
+/* ---------- panels standing in for photography ---------- */
+.plate{
+  position:relative;
+  border-radius:2px;
+  overflow:hidden;
+  background:var(--surface-2);
+  isolation:isolate;
+}
+.plate::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:var(--plate-fill,linear-gradient(150deg,var(--tone-espresso),var(--tone-mulberry)));
+}
+.plate::after{
+  content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:overlay;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+}
+.plate__tag{
+  position:absolute;z-index:2;left:14px;bottom:12px;
+  font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.82);
+  background:rgba(0,0,0,.34);
+  backdrop-filter:blur(3px);
+  padding:6px 10px;border-radius:2px;
+}
+
+/* ---------- studio ---------- */
+.studio{display:grid;gap:clamp(36px,5vw,64px);grid-template-columns:1fr;align-items:center}
+@media(min-width:900px){.studio{grid-template-columns:1fr 1fr}}
+.studio__copy{display:flex;flex-direction:column;gap:18px}
+.studio .plate{aspect-ratio:4/5}
+
+/* ---------- work grid ---------- */
+.work{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.work{grid-template-columns:repeat(4,1fr);grid-auto-rows:200px}}
+.work .plate{aspect-ratio:1/1}
+@media(min-width:820px){
+  .work .plate{aspect-ratio:auto;height:100%}
+  .work .plate:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .work .plate:nth-child(6){grid-column:1/-1;height:220px}
+}
+
+/* ---------- words ---------- */
+.words{display:grid;gap:clamp(24px,3vw,36px);grid-template-columns:1fr}
+@media(min-width:820px){.words{grid-template-columns:repeat(3,1fr)}}
+.word{
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;
+  padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:18px;
+}
+.word blockquote{
+  margin:0;font-family:var(--serif);font-size:1.24rem;line-height:1.42;color:var(--ink);
+  letter-spacing:-.012em;
+}
+.word figcaption{font-size:.8rem;letter-spacing:.03em;color:var(--ink-3);margin-top:auto}
+
+/* ---------- booking ---------- */
+.book{display:grid;gap:clamp(40px,5vw,72px);grid-template-columns:1fr}
+@media(min-width:900px){.book{grid-template-columns:1fr 1fr}}
+.form{display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{
+  font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+}
+.field input,.field select,.field textarea{
+  font-family:var(--sans);font-size:1rem;color:var(--ink);
+  background:var(--field);
+  border:1px solid var(--line-strong);border-radius:2px;
+  padding:.85em .95em;width:100%;
+  transition:border-color .16s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none}
+.field textarea{min-height:118px;resize:vertical;line-height:1.55}
+.field--row{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:560px){.field--row{grid-template-columns:1fr 1fr}}
+.form__note{font-size:.82rem;color:var(--ink-3);line-height:1.55}
+.aside{display:flex;flex-direction:column;gap:26px}
+.aside__block{padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.aside__big{font-family:var(--serif);font-size:1.75rem;color:var(--ink);letter-spacing:-.02em;text-decoration:none}
+.hours{width:100%;border-collapse:collapse;font-size:.95rem}
+.hours th,.hours td{padding:9px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.hours th{color:var(--ink-2)}
+.hours td{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.hours .is-shut td{color:var(--ink-3)}
+
+/* ---------- faq ---------- */
+.faq{max-width:76ch;margin-inline:auto}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{
+  cursor:pointer;list-style:none;padding:22px 0;
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+  font-family:var(--serif);font-size:1.22rem;color:var(--ink);letter-spacing:-.012em;
+}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-family:var(--sans);font-size:1.15rem;color:var(--accent);flex:none}
+.qa[open] summary::after{content:"–"}
+.qa__body{padding:0 0 22px;max-width:64ch}
+
+/* ---------- footer ---------- */
+.foot{background:var(--hero-ground);color:var(--hero-ink-2);padding-block:clamp(52px,7vw,80px) 34px}
+.foot a{color:var(--hero-ink);text-decoration:none;border-bottom:1px solid var(--hero-line)}
+.foot__grid{display:grid;gap:34px;grid-template-columns:1fr;margin-bottom:44px}
+@media(min-width:760px){.foot__grid{grid-template-columns:1.4fr 1fr 1fr}}
+.foot h4{color:var(--hero-ink);margin-bottom:14px;font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase}
+.foot__name{font-family:var(--serif);font-size:1.6rem;color:var(--hero-ink);letter-spacing:-.02em;margin-bottom:12px}
+.foot__list{display:flex;flex-direction:column;gap:9px;font-size:.92rem}
+.foot__bar{
+  border-top:1px solid var(--hero-line);padding-top:22px;
+  display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:.78rem;
+}
+.swatchbar{display:flex;gap:5px;margin-bottom:26px}
+.swatchbar span{width:26px;height:5px;border-radius:3px}
+
+/* ---------- mobile booking bar ---------- */
+.callbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:150;
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+}
+.callbar a{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:16px 10px;text-decoration:none;
+  font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+}
+.callbar .is-call{background:var(--surface);color:var(--ink)}
+.callbar .is-book{background:var(--accent);color:var(--on-accent)}
+@media(min-width:940px){.callbar{display:none}}
+@media(max-width:939px){body{padding-bottom:56px}}
+
+/* ---------- scroll reveal ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .rise{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.84,.32,1)}
+  .js .rise.is-in{opacity:1;transform:none}
+}
+
+@media print{.callbar,.masthead{display:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="wordmark" href="#top"><span class="chip chip--mulberry"></span>Willow Lane</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#studio">The Studio</a>
+      <a href="#work">Work</a>
+      <a href="#visit">Visit</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn masthead__cta" href="#book">Book</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero__in">
+    <div>
+      <p class="hero__kicker"><span class="hero__rule"></span>Demo City, Texas</p>
+      <h1>Colour, cut,<br>and time to<br>think about it.</h1>
+      <p>An independent hair studio on Willow Lane. Three chairs, no conveyor belt, and a consultation before anyone picks up the scissors.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#book">Book an appointment</a>
+        <a class="btn btn--onhero" href="tel:+15550177">Call +1 555-0177</a>
+      </div>
+      <div class="hero__meta">
+        <span>Tues–Sat, 9am–7pm</span>
+        <span><a href="#visit">88 Willow Ln, Demo City</a></span>
+        <span>Walk-ins when a chair is free</span>
+      </div>
+    </div>
+
+    <!-- The swatch ring: the object every colourist reaches for first. -->
+    <figure class="ring-fig">
+    <div class="ring" id="ring" role="img" aria-label="A colourist's swatch ring fanned open, showing seven hair tones from platinum through honey, copper and mulberry to espresso.">
+        <span class="ring__chip" style="--a:-54deg;--i:0;background:linear-gradient(180deg,#EFEAE0,#DFDACF)"></span>
+        <span class="ring__chip" style="--a:-36deg;--i:1;background:linear-gradient(180deg,#E0C489,#C9964A)"></span>
+        <span class="ring__chip" style="--a:-18deg;--i:2;background:linear-gradient(180deg,#C4703A,#A65327)"></span>
+        <span class="ring__chip" style="--a:0deg;--i:3;background:linear-gradient(180deg,#9C3352,#7A2540)"></span>
+        <span class="ring__chip" style="--a:18deg;--i:4;background:linear-gradient(180deg,#5A4033,#3B2A22)"></span>
+        <span class="ring__chip" style="--a:36deg;--i:5;background:linear-gradient(180deg,#A6ACA5,#8E958F)"></span>
+        <span class="ring__chip" style="--a:54deg;--i:6;background:linear-gradient(180deg,#2A2D2B,#131614)"></span>
+      <span class="ring__hub"></span>
+    </div>
+    <figcaption class="ring__caption">Platinum · Honey · Copper · Mulberry · Espresso · Ash · Jet</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CREED ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="creed">
+      <div class="creed__item rise">
+        <span class="chip chip--platinum"></span>
+        <h3>We consult first, always</h3>
+        <p>Every appointment starts with a conversation about your hair, your routine, and how much time you actually want to spend on it in the morning.</p>
+      </div>
+      <div class="creed__item rise">
+        <span class="chip chip--copper"></span>
+        <h3>One stylist, start to finish</h3>
+        <p>The person who consults with you is the person who cuts and colours. Nothing gets handed off halfway through.</p>
+      </div>
+      <div class="creed__item rise">
+        <span class="chip chip--espresso"></span>
+        <h3>Honest about what suits you</h3>
+        <p>If a colour won't work on your hair, or the upkeep will drive you mad, we'll say so before you're in the chair — not after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="band band--surface" id="services">
+  <div class="wrap">
+    <div class="menu">
+      <div class="rise">
+        <div class="marker"><span class="chip chip--honey"></span><span class="u-label">Services &amp; prices</span></div>
+        <h2>The menu</h2>
+        <p class="u-lede" style="margin-top:18px">Prices are starting points — hair length, thickness and condition all change the work involved. You'll get an exact figure at consultation, before anything begins.</p>
+      </div>
+
+      <div class="menu__list rise">
+        <p class="menu__group"><span class="chip chip--ash"></span>Cutting</p>
+
+        <div class="svc">
+          <span class="svc__name">Cut &amp; finish</span>
+          <span class="svc__price">from <span class="tbc">$45</span></span>
+          <p class="svc__note">Consultation, shampoo, cut and blow-dry finish. Allow an hour.</p>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Restyle</span>
+          <span class="svc__price">from <span class="tbc">$65</span></span>
+          <p class="svc__note">For a real change of direction — longer consultation, and we'll talk through how it grows out.</p>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Fringe trim</span>
+          <span class="svc__price">from <span class="tbc">$15</span></span>
+          <p class="svc__note">Free between appointments for regular clients.</p>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Blow-dry &amp; finish</span>
+          <span class="svc__price">from <span class="tbc">$35</span></span>
+        </div>
+
+        <p class="menu__group"><span class="chip chip--copper"></span>Colour</p>
+
+        <div class="svc">
+          <span class="svc__name">Root touch-up</span>
+          <span class="svc__price">from <span class="tbc">$75</span></span>
+          <p class="svc__note">Regrowth only, matched to your existing colour.</p>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Full colour</span>
+          <span class="svc__price">from <span class="tbc">$110</span></span>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Highlights — half head</span>
+          <span class="svc__price">from <span class="tbc">$130</span></span>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Highlights — full head</span>
+          <span class="svc__price">from <span class="tbc">$165</span></span>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Balayage &amp; lived-in colour</span>
+          <span class="svc__price">from <span class="tbc">$175</span></span>
+          <p class="svc__note">Hand-painted, grown out softly. Designed to look right for months, not weeks.</p>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Colour correction</span>
+          <span class="svc__price"><small>Consultation first</small></span>
+          <p class="svc__note">Box dye gone wrong, banding, brassiness. Book a free consultation and we'll tell you honestly what it takes — sometimes it's more than one session.</p>
+        </div>
+
+        <p class="menu__group"><span class="chip chip--platinum"></span>Treatments &amp; occasions</p>
+
+        <div class="svc">
+          <span class="svc__name">Bond repair treatment</span>
+          <span class="svc__price">from <span class="tbc">$30</span></span>
+          <p class="svc__note">Added to any colour service, or booked on its own.</p>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Gloss &amp; tone</span>
+          <span class="svc__price">from <span class="tbc">$40</span></span>
+        </div>
+        <div class="svc">
+          <span class="svc__name">Bridal &amp; event styling</span>
+          <span class="svc__price"><small>By quote</small></span>
+          <p class="svc__note">Includes a trial. <span class="tbc">Book at least six weeks ahead</span>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE STUDIO ============ -->
+<section class="band" id="studio">
+  <div class="wrap studio">
+    <div class="studio__copy rise">
+      <div class="marker"><span class="chip chip--mulberry"></span><span class="u-label">The studio</span></div>
+      <h2>Small on purpose</h2>
+      <p class="u-lede">Willow Lane has three chairs, and that is not an accident.</p>
+      <p>Bigger salons run on turnover — book them tight, move them through. We would rather take fewer clients and give each one the appointment they actually came for: time to talk about it, time to get the colour right, and no sense that someone is waiting for your chair.</p>
+      <p>Most of the people who sit down here were sent by someone who already does. That is the only marketing we have ever really had.</p>
+      <p><span class="tbc">[Two or three sentences from the owner — how the studio started, how long you have been doing hair, and one specific thing you care about. This is the paragraph clients quote back to you.]</span></p>
+      <div style="margin-top:14px"><a class="btn btn--line" href="#book">Book with us</a></div>
+    </div>
+    <div class="plate rise" style="--plate-fill:linear-gradient(155deg,#3B2A22 0%,#7A2540 62%,#A65327 100%)">
+      <span class="plate__tag">Photo — the owner at the chair</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="band band--surface" id="work">
+  <div class="wrap">
+    <div class="rise" style="margin-bottom:40px">
+      <div class="marker"><span class="chip chip--espresso"></span><span class="u-label">Recent work</span></div>
+      <h2>From the chair</h2>
+      <p class="u-lede u-measure" style="margin-top:18px">Colour photographs badly under salon lighting — these are shot by the window, unfiltered, the way the hair actually looks when you walk out.</p>
+    </div>
+    <div class="work rise">
+      <div class="plate" style="--plate-fill:linear-gradient(160deg,#A65327,#3B2A22)"><span class="plate__tag">Balayage — before &amp; after</span></div>
+      <div class="plate" style="--plate-fill:linear-gradient(160deg,#DFDACF,#8E958F)"><span class="plate__tag">Platinum</span></div>
+      <div class="plate" style="--plate-fill:linear-gradient(160deg,#7A2540,#3B2A22)"><span class="plate__tag">Colour correction</span></div>
+      <div class="plate" style="--plate-fill:linear-gradient(160deg,#C9964A,#A65327)"><span class="plate__tag">Honey lowlights</span></div>
+      <div class="plate" style="--plate-fill:linear-gradient(160deg,#2A2D2B,#131614)"><span class="plate__tag">Precision bob</span></div>
+      <div class="plate" style="--plate-fill:linear-gradient(160deg,#8E958F,#3B2A22)"><span class="plate__tag">Grey blending</span></div>
+    </div>
+    <p class="form__note rise" style="margin-top:18px">Swap these six panels for real photographs — phone shots by a window are fine, and honest photos convert better than stock. Keep the captions.</p>
+  </div>
+</section>
+
+<!-- ============ WORDS ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="rise" style="margin-bottom:40px">
+      <div class="marker"><span class="chip chip--ash"></span><span class="u-label">In their words</span></div>
+      <h2>What clients say</h2>
+    </div>
+    <div class="words rise">
+      <figure class="word">
+        <blockquote>“<span class="tbc">Paste a real review here — from Google, Facebook or Instagram. Keep the client's own wording.</span>”</blockquote>
+        <figcaption>— <span class="tbc">First name, last initial</span></figcaption>
+      </figure>
+      <figure class="word">
+        <blockquote>“<span class="tbc">A second real review. The best ones name a specific thing: the consultation, the colour holding, the fact you listened.</span>”</blockquote>
+        <figcaption>— <span class="tbc">First name, last initial</span></figcaption>
+      </figure>
+      <figure class="word">
+        <blockquote>“<span class="tbc">A third. Reviews about colour correction and grey blending tend to bring in the highest-value bookings.</span>”</blockquote>
+        <figcaption>— <span class="tbc">First name, last initial</span></figcaption>
+      </figure>
+    </div>
+    <p class="form__note rise" style="margin-top:20px">Only ever use reviews clients genuinely wrote. Invented testimonials are worth nothing and, in most places, are illegal.</p>
+  </div>
+</section>
+
+<!-- ============ BOOK ============ -->
+<section class="band band--surface" id="book">
+  <div class="wrap book">
+    <div class="rise">
+      <div class="marker"><span class="chip chip--honey"></span><span class="u-label">Booking</span></div>
+      <h2>Request an appointment</h2>
+      <p class="u-lede" style="margin:18px 0 30px">Send this and we'll confirm by text or phone, usually the same day. If you'd rather just talk it through, call — that's often quicker.</p>
+
+      <!-- Set action="https://formspree.io/f/XXXX" (or your own endpoint) to
+           receive these by email. Without it, the form opens the visitor's
+           mail app as a fallback so no enquiry is ever silently lost. -->
+      <form class="form" data-mailto="hello@example.invalid">
+        <div class="field--row">
+          <div class="field">
+            <label for="b-name">Your name</label>
+            <input id="b-name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="b-phone">Phone</label>
+            <input id="b-phone" name="phone" type="tel" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-service">What are you after?</label>
+          <select id="b-service" name="service">
+            <option>Cut &amp; finish</option>
+            <option>Restyle</option>
+            <option>Root touch-up</option>
+            <option>Full colour</option>
+            <option>Highlights</option>
+            <option>Balayage / lived-in colour</option>
+            <option>Colour correction — consultation</option>
+            <option>Treatment</option>
+            <option>Bridal or event styling</option>
+            <option>Not sure yet — happy to be advised</option>
+          </select>
+        </div>
+        <div class="field--row">
+          <div class="field">
+            <label for="b-when">Preferred day</label>
+            <input id="b-when" name="preferred" type="date">
+          </div>
+          <div class="field">
+            <label for="b-time">Preferred time</label>
+            <select id="b-time" name="time">
+              <option>Morning</option>
+              <option>Early afternoon</option>
+              <option>Late afternoon</option>
+              <option>After 5pm</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-notes">Anything we should know?</label>
+          <textarea id="b-notes" name="notes" placeholder="Your hair history, box dye, previous colour, allergies, or a photo of what you're after."></textarea>
+        </div>
+        <button class="btn btn--wide" type="submit">Send request</button>
+        <p class="form__note" id="form-status" role="status">This is a request, not a confirmed booking — we'll come back to you to fix the time.</p>
+      </form>
+    </div>
+
+    <div class="aside rise" id="visit">
+      <div class="aside__block">
+        <p class="u-label">Call the studio</p>
+        <a class="aside__big" href="tel:+15550177">+1 555-0177</a>
+        <p class="form__note">Quickest way to reach us. If we're with a client, leave a message and we'll ring back the same day.</p>
+      </div>
+
+      <div class="aside__block">
+        <p class="u-label">Find us</p>
+        <p style="color:var(--ink)">88 Willow Ln<br>Demo City, TX 78702</p>
+        <p class="form__note"><span class="tbc">[Parking note — street parking, the lot behind, or the nearest bus stop. New clients ask this constantly.]</span></p>
+        <p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&amp;query=30.2611,-97.7288" target="_blank" rel="noopener">Open in Maps →</a></p>
+        <!-- Hosting this yourself? Drop a map in here:
+        <iframe title="Map" width="100%" height="300" style="border:0"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-97.735%2C30.257%2C-97.723%2C30.265&layer=mapnik&marker=30.2611%2C-97.7288"></iframe> -->
+      </div>
+
+      <div class="aside__block">
+        <p class="u-label">Opening hours</p>
+        <table class="hours">
+          <tbody>
+            <tr class="is-shut"><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr><th scope="row">Tuesday</th><td>9:00 – 19:00</td></tr>
+            <tr><th scope="row">Wednesday</th><td>9:00 – 19:00</td></tr>
+            <tr><th scope="row">Thursday</th><td>9:00 – 19:00</td></tr>
+            <tr><th scope="row">Friday</th><td>9:00 – 19:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>9:00 – 19:00</td></tr>
+            <tr class="is-shut"><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="rise" style="text-align:center;margin-bottom:36px">
+      <div class="marker" style="justify-content:center"><span class="chip chip--mulberry"></span><span class="u-label">Before you come in</span></div>
+      <h2>Questions we get asked</h2>
+    </div>
+    <div class="faq rise">
+      <details class="qa">
+        <summary>I've used box dye. Can you still colour my hair?</summary>
+        <div class="qa__body"><p>Usually, yes — but tell us when you book. Box dye can sit unevenly and react differently to salon colour, so we may need a longer appointment or more than one session. We'd rather plan for it than discover it halfway through.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Do you charge for a consultation?</summary>
+        <div class="qa__body"><p>No. Consultations are free, take about fifteen minutes, and there is no obligation to book afterwards. For colour corrections and big changes we'd genuinely rather see your hair first.</p></div>
+      </details>
+      <details class="qa">
+        <summary>How far ahead should I book?</summary>
+        <div class="qa__body"><p><span class="tbc">[Your real answer — e.g. "About two weeks for colour, a few days for a cut. Saturdays go first."]</span></p></div>
+      </details>
+      <details class="qa">
+        <summary>Do you take walk-ins?</summary>
+        <div class="qa__body"><p>When there's a chair free, yes. Ring ahead and we'll tell you honestly whether it's worth coming down.</p></div>
+      </details>
+      <details class="qa">
+        <summary>What if I don't like it?</summary>
+        <div class="qa__body"><p>Tell us while you're still in the chair, or ring within <span class="tbc">a week</span>. We'll get you back in and put it right. <span class="tbc">[Confirm your own policy here.]</span></p></div>
+      </details>
+      <details class="qa">
+        <summary>How do I pay?</summary>
+        <div class="qa__body"><p><span class="tbc">[Cards, cash, tap — and whether you take a deposit on longer colour appointments.]</span></p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="swatchbar" aria-hidden="true">
+      <span style="background:#DFDACF"></span>
+      <span style="background:#C9964A"></span>
+      <span style="background:#A65327"></span>
+      <span style="background:#7A2540"></span>
+      <span style="background:#3B2A22"></span>
+      <span style="background:#8E958F"></span>
+      <span style="background:#131614"></span>
+    </div>
+    <div class="foot__grid">
+      <div>
+        <p class="foot__name">Willow Lane Hair Studio</p>
+        <p style="max-width:38ch">An independent hair studio in Demo City, Texas. Cutting, colour and treatments, by appointment.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="foot__list">
+          <span><a href="tel:+15550177">+1 555-0177</a></span>
+          <span><a href="mailto:hello@example.invalid">hello@example.invalid</a></span>
+          <span>88 Willow Ln, Demo City, TX 78702</span>
+          <span><a href="https://instagram.com/example-willowlane" target="_blank" rel="noopener">Instagram</a></span>
+        </div>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <div class="foot__list">
+          <span>Tuesday – Saturday</span>
+          <span>9:00 – 19:00</span>
+          <span style="color:var(--hero-ink-2)">Closed Sunday &amp; Monday</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot__bar">
+      <span>© <span id="yr">2026</span> Willow Lane Hair Studio</span>
+      <span><a href="#top">Back to top</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="is-call" href="tel:+15550177">Call</a>
+  <a class="is-book" href="#book">Book</a>
+</div>
+
+<script>
+// Everything here is progressive enhancement — the page works without it.
+(function () {
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Fan the swatch ring open once the page has settled.
+  var ring = document.getElementById('ring');
+  if (ring) requestAnimationFrame(function () { ring.classList.add('is-open'); });
+
+  // Reveal sections on scroll, unless the visitor prefers less motion.
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rises = document.querySelectorAll('.rise');
+  if (calm || !('IntersectionObserver' in window)) {
+    rises.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    rises.forEach(function (el) { io.observe(el); });
+  }
+
+  // No form endpoint configured yet? Fall back to the visitor's mail app so
+  // an enquiry is never silently dropped.
+  var form = document.querySelector('form[data-mailto]');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(form);
+      var lines = [
+        'Name: ' + (d.get('name') || ''),
+        'Phone: ' + (d.get('phone') || ''),
+        'Service: ' + (d.get('service') || ''),
+        'Preferred: ' + (d.get('preferred') || 'no preference') + ', ' + (d.get('time') || ''),
+        '',
+        d.get('notes') || ''
+      ].join('\n');
+      window.location.href = 'mailto:' + form.dataset.mailto +
+        '?subject=' + encodeURIComponent('Appointment request — ' + (d.get('name') || 'website')) +
+        '&body=' + encodeURIComponent(lines);
+      document.getElementById('form-status').textContent =
+        'Opening your email app to send the request…';
+    });
+  }
+})();
+</script>
+</body>
+</html>

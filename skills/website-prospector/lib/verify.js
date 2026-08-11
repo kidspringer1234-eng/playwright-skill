@@ -172,6 +172,31 @@ async function verifyProspects(prospects, opts = {}) {
   return prospects;
 }
 
+/**
+ * Scroll the whole page once, then return to the top.
+ * A full-page screenshot does not move the viewport, so any content revealed
+ * by IntersectionObserver would otherwise photograph as blank.
+ */
+async function primeLazyContent(page) {
+  await page.evaluate(async () => {
+    // Pages commonly set `scroll-behavior: smooth`, which animates every jump
+    // and means the scroll never lands where we asked before the next step.
+    const root = document.documentElement;
+    const prior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+
+    const step = window.innerHeight * 0.75;
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    window.scrollTo(0, 0);
+    // Let any reveal transitions finish before the shutter opens.
+    await new Promise((r) => setTimeout(r, 900));
+    root.style.scrollBehavior = prior;
+  });
+}
+
 /** Screenshot a generated site — desktop and phone — for the pitch email. */
 async function screenshotSite(fileUrl, outDir, slug, opts = {}) {
   const browser = await loadChromium().launch({
@@ -182,6 +207,7 @@ async function screenshotSite(fileUrl, outDir, slug, opts = {}) {
   try {
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await desktop.goto(fileUrl, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => desktop.goto(fileUrl));
+    await primeLazyContent(desktop);
     const d = `${outDir}/${slug}-desktop.png`;
     await desktop.screenshot({ path: d, fullPage: true });
     shots.push(d);
@@ -193,6 +219,7 @@ async function screenshotSite(fileUrl, outDir, slug, opts = {}) {
       hasTouch: true,
     });
     await mobile.goto(fileUrl, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => mobile.goto(fileUrl));
+    await primeLazyContent(mobile);
     const m = `${outDir}/${slug}-mobile.png`;
     await mobile.screenshot({ path: m, fullPage: false });
     shots.push(m);
