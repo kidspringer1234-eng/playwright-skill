@@ -1,0 +1,151 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "_note": "Fictional businesses with 555 numbers. Used for offline demos and the smoke test — these are NOT real leads.",
+  "location": {
+    "query": "Demo City, TX",
+    "name": "Demo City, Texas",
+    "lat": 30.2672,
+    "lon": -97.7431
+  },
+  "radiusKm": 15,
+  "categories": [
+    "plumber",
+    "salon",
+    "dentist"
+  ],
+  "stats": {
+    "businessesFound": 3,
+    "withWebsite": 0,
+    "withoutWebsite": 3,
+    "contactableProspects": 3,
+    "pctWithoutWebsite": 100
+  },
+  "prospects": [
+    {
+      "id": "node/900000001",
+      "name": "Rivera & Sons Plumbing",
+      "category": "plumber",
+      "categoryLabel": "Plumber",
+      "phone": "+1 555-0142",
+      "email": null,
+      "website": null,
+      "listedLinks": [],
+      "social": {
+        "facebook": "https://facebook.com/example-riverasons"
+      },
+      "address": {
+        "street": "1420 Oak Ridge Rd",
+        "city": "Demo City",
+        "state": "TX",
+        "postcode": "78701",
+        "country": "US"
+      },
+      "hours": "Mo-Fr 07:00-18:00; Sa 08:00-14:00; Su off",
+      "cuisine": null,
+      "description": null,
+      "lat": 30.2712,
+      "lon": -97.7401,
+      "distanceKm": 0.6,
+      "osmUrl": "https://www.openstreetmap.org/node/900000001",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.2712,-97.7401",
+      "verification": {
+        "checked": true,
+        "hasWebsite": false,
+        "foundUrl": null,
+        "evidence": []
+      },
+      "score": 90,
+      "scoreReasons": [
+        "has phone (+25)",
+        "Plumber demand (+25)",
+        "active on Facebook, no site (+15)",
+        "full address (+10)",
+        "published hours (+5)",
+        "verified no site in search (+15)"
+      ]
+    },
+    {
+      "id": "way/900000002",
+      "name": "Willow Lane Hair Studio",
+      "category": "salon",
+      "categoryLabel": "Hair Salon",
+      "phone": "+1 555-0177",
+      "email": "hello@example.invalid",
+      "website": null,
+      "listedLinks": [],
+      "social": {
+        "instagram": "https://instagram.com/example-willowlane"
+      },
+      "address": {
+        "street": "88 Willow Ln",
+        "city": "Demo City",
+        "state": "TX",
+        "postcode": "78702",
+        "country": "US"
+      },
+      "hours": "Tu-Sa 09:00-19:00",
+      "cuisine": null,
+      "description": null,
+      "lat": 30.2611,
+      "lon": -97.7288,
+      "distanceKm": 1.6,
+      "osmUrl": "https://www.openstreetmap.org/way/900000002",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.2611,-97.7288",
+      "verification": {
+        "checked": true,
+        "hasWebsite": false,
+        "foundUrl": null,
+        "evidence": []
+      },
+      "score": 80,
+      "scoreReasons": [
+        "has phone (+25)",
+        "has email (+20)",
+        "Hair Salon demand (+15)",
+        "on Instagram (+5)",
+        "full address (+10)",
+        "published hours (+5)"
+      ]
+    },
+    {
+      "id": "node/900000003",
+      "name": "Northside Family Dental",
+      "category": "dentist",
+      "categoryLabel": "Dental Practice",
+      "phone": "+1 555-0113",
+      "email": null,
+      "website": null,
+      "listedLinks": [],
+      "social": {},
+      "address": {
+        "street": "5 Northside Plaza",
+        "city": "Demo City",
+        "state": "TX",
+        "postcode": "78705",
+        "country": "US"
+      },
+      "hours": "Mo-Th 08:00-17:00; Fr 08:00-13:00",
+      "cuisine": null,
+      "description": null,
+      "lat": 30.2903,
+      "lon": -97.7411,
+      "distanceKm": 2.6,
+      "osmUrl": "https://www.openstreetmap.org/node/900000003",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.2903,-97.7411",
+      "verification": {
+        "checked": true,
+        "hasWebsite": false,
+        "foundUrl": null,
+        "evidence": []
+      },
+      "score": 80,
+      "scoreReasons": [
+        "has phone (+25)",
+        "Dental Practice demand (+25)",
+        "full address (+10)",
+        "published hours (+5)",
+        "verified no site in search (+15)"
+      ]
+    }
+  ]
+}

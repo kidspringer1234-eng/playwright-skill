@@ -31,6 +31,11 @@ screenshots/
 .env
 .env.local
 
+# website-prospector output (contains real business contact data — never commit)
+out/
+out-*/
+skills/website-prospector/out/
+
 # Testing
 MANUAL_TEST.md
 TEST_PLAN.md
