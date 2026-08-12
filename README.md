@@ -179,7 +179,7 @@ Default settings:
 playwright-skill/
 ├── .claude-plugin/
 │   ├── plugin.json          # Plugin metadata for distribution
-│   └── marketplace.json     # Marketplace configuration
+│   └── marketplace.json     # Marketplace configuration (lists both plugins)
 ├── skills/
 │   └── playwright-skill/    # The actual skill (Claude discovers this)
 │       ├── SKILL.md         # What Claude reads
@@ -188,10 +188,32 @@ playwright-skill/
 │       └── lib/
 │           └── helpers.js   # Optional utility functions
 │       └── API_REFERENCE.md # Full Playwright API reference
+├── plugins/
+│   └── feature-dev-agents/  # Second plugin - installed independently
+│       ├── .claude-plugin/
+│       │   └── plugin.json
+│       ├── agents/          # Seven subagent definitions
+│       └── README.md        # Pipeline documentation
 ├── README.md                # This file - user documentation
 ├── CONTRIBUTING.md          # Contribution guidelines
 └── LICENSE                  # MIT License
 ```
+
+## Also in this repository: feature-dev-agents
+
+This repository's marketplace hosts a second, independent plugin: **feature-dev-agents**, a
+pipeline of seven Claude Code subagents that take a feature from rough idea to verified
+implementation — researcher, story-writer, project-manager, backend-engineer,
+frontend-engineer, test-verifier, and validator.
+
+```bash
+/plugin marketplace add kidspringer1234-eng/playwright-skill
+/plugin install feature-dev-agents@playwright-skill
+```
+
+It installs separately from the Playwright skill — installing one does not install the
+other. See [plugins/feature-dev-agents/README.md](plugins/feature-dev-agents/README.md) for
+the pipeline, the handoffs, and the scope rules.
 
 ## Advanced Usage
 

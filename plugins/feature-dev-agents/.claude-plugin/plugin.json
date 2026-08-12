@@ -1,0 +1,22 @@
+{
+  "name": "feature-dev-agents",
+  "version": "1.0.0",
+  "description": "Seven specialized subagents that take a feature from rough idea to verified implementation: research, user story, technical brief, backend, frontend, acceptance tests, and a final gap review. Each has a narrow job, restricted tools, and a defined handoff.",
+  "author": {
+    "name": "kidspringer1234-eng"
+  },
+  "homepage": "https://github.com/kidspringer1234-eng/playwright-skill/tree/main/plugins/feature-dev-agents",
+  "repository": "https://github.com/kidspringer1234-eng/playwright-skill",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "subagents",
+    "agents",
+    "workflow",
+    "feature-development",
+    "code-review",
+    "user-stories",
+    "acceptance-testing",
+    "multi-agent"
+  ]
+}

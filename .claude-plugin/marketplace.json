@@ -5,8 +5,8 @@
     "email": "github@lackeyjb"
   },
   "metadata": {
-    "description": "Playwright browser automation skill for Claude Code",
-    "version": "1.0.0"
+    "description": "Claude Code plugins: Playwright browser automation, and a seven-agent feature development pipeline",
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -33,6 +33,31 @@
       ],
       "category": "testing",
       "tags": ["browser", "automation", "playwright", "testing", "e2e"]
+    },
+    {
+      "name": "feature-dev-agents",
+      "source": "./plugins/feature-dev-agents",
+      "description": "Seven specialized subagents that take a feature from rough idea to verified implementation: research, user story, technical brief, backend, frontend, acceptance tests, and a final gap review. Each has a narrow job, restricted tools, and a defined handoff.",
+      "version": "1.0.0",
+      "author": {
+        "name": "kidspringer1234-eng"
+      },
+      "homepage": "https://github.com/kidspringer1234-eng/playwright-skill/tree/main/plugins/feature-dev-agents",
+      "repository": "https://github.com/kidspringer1234-eng/playwright-skill",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "subagents",
+        "agents",
+        "workflow",
+        "feature-development",
+        "code-review",
+        "user-stories",
+        "acceptance-testing",
+        "multi-agent"
+      ],
+      "category": "workflow",
+      "tags": ["agents", "workflow", "planning", "code-review", "testing"]
     }
   ]
 }
