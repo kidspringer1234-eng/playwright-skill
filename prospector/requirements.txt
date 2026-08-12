@@ -1,0 +1,15 @@
+# Core - required
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+jinja2>=3.1.0
+
+# Dashboard - required for `python run.py`
+fastapi>=0.110.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9
+
+# Notes:
+# - No LLM SDK is needed. Copy generation talks to Anthropic or any
+#   OpenAI-compatible endpoint over plain HTTP via `requests`.
+# - lxml is deliberately not required; bs4 uses Python's built-in html.parser,
+#   which removes a C build dependency from the install path.

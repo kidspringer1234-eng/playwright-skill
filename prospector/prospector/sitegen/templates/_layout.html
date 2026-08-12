@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ business.name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ copy.meta_description }}{% endblock %}">
+<link rel="canonical" href="{{ page_canonical }}">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:site_name" content="{{ business.name }}">
+<meta name="twitter:card" content="summary">
+
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="data:image/svg+xml,{{ favicon_svg }}">
+
+{# `| safe` is required: this is JSON inside a <script>, not HTML text, and
+   autoescaping it turns every quote into &#34; which makes the block
+   unparseable by Google. The builder neutralises "</" before it gets here,
+   so a business name cannot break out of the script element. #}
+<script type="application/ld+json">
+{{ local_business_jsonld | safe }}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">{{ initials }}</span>
+      <span class="brand-text">
+        <span class="brand-name">{{ business.name }}</span>
+        <span class="brand-tag">{{ copy.tagline }}</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"{% if page == 'index' %} class="is-active"{% endif %}>Home</a>
+      <a href="services.html"{% if page == 'services' %} class="is-active"{% endif %}>Services</a>
+      <a href="about.html"{% if page == 'about' %} class="is-active"{% endif %}>About</a>
+      <a href="reviews.html"{% if page == 'reviews' %} class="is-active"{% endif %}>Reviews</a>
+      <a href="contact.html"{% if page == 'contact' %} class="is-active"{% endif %}>Contact</a>
+      {% if business.phone_href %}
+      <a class="btn btn--primary" href="tel:{{ business.phone_href }}">{{ business.phone }}</a>
+      {% else %}
+      <a class="btn btn--primary" href="contact.html">Contact Us</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>{% block cta_title %}Get in touch today{% endblock %}</h2>
+    <p>{{ copy.closing_pitch }}</p>
+    {% if business.phone_href %}
+    <a class="btn btn--primary btn--lg" href="tel:{{ business.phone_href }}">Call {{ business.phone }}</a>
+    {% else %}
+    <a class="btn btn--primary btn--lg" href="contact.html">Send a Message</a>
+    {% endif %}
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>{{ business.name }}</h4>
+        <p>{{ copy.service_area_blurb }}</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          {% if business.phone %}<li><a href="tel:{{ business.phone_href }}">{{ business.phone }}</a></li>{% endif %}
+          {% if show_email %}<li><a href="mailto:{{ business.email }}">{{ business.email }}</a></li>{% endif %}
+          {% if business.address %}<li>{{ business.address }}</li>{% endif %}
+        </ul>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      {% if business.hours %}
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          {% for day, time in business.hours.items() %}
+          <li>{{ day }}: {{ time }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ year }} {{ business.name }}. All rights reserved.</span>
+      <span>{{ business.locality }}</span>
+    </div>
+  </div>
+</footer>
+
+{% if business.phone_href %}
+<div class="call-bar">
+  <a class="btn btn--primary" href="tel:{{ business.phone_href }}">Call Now</a>
+  <a class="btn btn--outline" href="contact.html">Message</a>
+</div>
+{% endif %}
+</body>
+</html>

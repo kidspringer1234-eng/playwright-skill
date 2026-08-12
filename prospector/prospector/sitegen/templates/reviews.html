@@ -1,0 +1,99 @@
+{#
+  Reviews page.
+
+  Deliberately contains NO invented testimonials. Where the business has a real
+  aggregate rating we show it and say where it came from; where it does not, we
+  show an honest, clearly-labelled empty state with instructions for the owner.
+
+  A generated quote from a fictional "Sarah M." is a fabricated endorsement
+  published under a real business's name - a liability for the owner and the
+  fastest way to lose the sale when they notice.
+#}
+{% extends "_layout.html" %}
+{% block title %}Reviews | {{ business.name }}{% endblock %}
+{% block description %}Customer reviews and ratings for {{ business.name }}{% if business.city %} in {{ business.locality }}{% endif %}.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumb">Home / Reviews</p>
+    <h1>Reviews</h1>
+    <p>What customers say about {{ business.name }}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% if business.rating %}
+    <div class="info-panel" style="max-width:620px;margin-inline:auto;text-align:center">
+      <div class="rating-block" style="justify-content:center">
+        <span class="rating-score">{{ business.rating }}</span>
+        <div>
+          <div class="stars" aria-hidden="true">{{ stars }}</div>
+          <p class="rating-meta" style="margin:.3rem 0 0">
+            {% if business.review_count %}Based on {{ business.review_count }} customer reviews{% else %}Average customer rating{% endif %}
+          </p>
+        </div>
+      </div>
+      <p class="form-note" style="margin-top:1.4rem;margin-bottom:0">
+        Rating aggregated from public listing data{% if review_source %} ({{ review_source }}){% endif %}.
+      </p>
+    </div>
+    {% else %}
+    <div class="review-placeholder" style="max-width:620px;margin-inline:auto">
+      <h3 style="margin-top:0">Reviews coming soon</h3>
+      <p style="margin-bottom:0">
+        We are collecting feedback from recent customers. If you have worked with
+        us, we would genuinely appreciate hearing how it went.
+      </p>
+    </div>
+    {% endif %}
+
+    <div class="center" style="margin-top:3rem">
+      <h2>Leave a Review</h2>
+      <p class="lead">Feedback from local customers is how people find us. It takes a minute and it makes a real difference.</p>
+      <div class="hero-actions" style="justify-content:center;margin-top:1.2rem">
+        {% if business.phone_href %}
+        <a class="btn btn--primary btn--lg" href="tel:{{ business.phone_href }}">Call {{ business.phone }}</a>
+        {% endif %}
+        <a class="btn btn--outline btn--lg" href="contact.html">Send Feedback</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:2.4rem">
+      <h2>Why Customers Come Back</h2>
+    </div>
+    <div class="grid grid--3">
+      {% for item in copy.differentiators %}
+      <article class="card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     OWNER NOTE - delete this comment block before the site goes live.
+
+     This page intentionally ships with no written testimonials, because
+     inventing them would be publishing false endorsements under your
+     business name.
+
+     To add real ones, copy this block into the section above and fill it
+     in with genuine customer feedback you have permission to publish:
+
+     <article class="card">
+       <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+       <p>"Their actual words here."</p>
+       <p><strong>Customer name</strong> &middot; City</p>
+     </article>
+     =================================================================== -->
+{% endblock %}
+
+{% block cta_title %}Work with us{% endblock %}

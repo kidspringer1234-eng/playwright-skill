@@ -1,0 +1,68 @@
+{% extends "_layout.html" %}
+{% block title %}Services | {{ business.name }}{% endblock %}
+{% block description %}Services offered by {{ business.name }}{% if business.city %} in {{ business.locality }}{% endif %}. {{ copy.cta_secondary }}.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumb">Home / Services</p>
+    <h1>Our Services</h1>
+    <p>{{ copy.service_area_blurb }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid--2">
+      {% for service in copy.services %}
+      <article class="card">
+        <span class="card-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:2.4rem">
+      <h2>How We Work</h2>
+      <p class="lead">No surprises, from the first call to the finished job.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card">
+        <span class="card-num" aria-hidden="true">1</span>
+        <h3>Get in Touch</h3>
+        <p>Call or send a message describing what you need. You will speak to someone who can actually answer.</p>
+      </article>
+      <article class="card">
+        <span class="card-num" aria-hidden="true">2</span>
+        <h3>Clear Pricing</h3>
+        <p>You know what it will cost before anything goes ahead. No surprises later.</p>
+      </article>
+      <article class="card">
+        <span class="card-num" aria-hidden="true">3</span>
+        <h3>Done Properly</h3>
+        <p>The work is finished to a standard we are happy to put our name on, and we are still reachable afterwards.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap center">
+    <h2>Not sure what you need?</h2>
+    <p class="lead">Describe the problem and we will tell you honestly what it will take{% if business.phone %} - call {{ business.phone }}{% endif %}.</p>
+    <div class="hero-actions" style="justify-content:center;margin-top:1.4rem">
+      {% if business.phone_href %}
+      <a class="btn btn--primary btn--lg" href="tel:{{ business.phone_href }}">Call {{ business.phone }}</a>
+      {% endif %}
+      <a class="btn btn--outline btn--lg" href="contact.html">{{ copy.cta_secondary }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block cta_title %}Tell us what you need{% endblock %}

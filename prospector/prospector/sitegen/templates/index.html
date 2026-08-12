@@ -1,0 +1,116 @@
+{% extends "_layout.html" %}
+{% block title %}{{ business.name }} | {{ copy.hero_headline }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    {% if business.city %}<span class="hero-eyebrow">Serving {{ business.locality }}</span>{% endif %}
+    <h1>{{ copy.hero_headline }}</h1>
+    <p class="hero-sub">{{ copy.hero_sub }}</p>
+    <div class="hero-actions">
+      {% if business.phone_href %}
+      <a class="btn btn--primary btn--lg" href="tel:{{ business.phone_href }}">{{ copy.cta_primary }}: {{ business.phone }}</a>
+      {% endif %}
+      <a class="btn btn--ghost btn--lg" href="contact.html">{{ copy.cta_secondary }}</a>
+    </div>
+
+    <div class="hero-trust">
+      {% if business.rating %}
+      <div class="trust-item"><strong>{{ business.rating }}</strong><span>average rating{% if business.review_count %} ({{ business.review_count }} reviews){% endif %}</span></div>
+      {% endif %}
+      {% if business.years_in_business %}
+      <div class="trust-item"><strong>{{ business.years_in_business }}</strong><span>years in business</span></div>
+      {% endif %}
+      {% if business.city %}
+      <div class="trust-item"><strong>Local</strong><span>based in {{ business.city }}</span></div>
+      {% endif %}
+      <div class="trust-item"><strong>{{ copy.trust_value }}</strong><span>{{ copy.trust_label }}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:2.6rem">
+      <h2>What We Do</h2>
+      <p class="lead">{{ copy.service_area_blurb }}</p>
+    </div>
+    <div class="grid grid--3">
+      {% for service in copy.services[:6] %}
+      <article class="card">
+        <span class="card-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="center" style="margin-top:2.4rem">
+      <a class="btn btn--outline btn--lg" href="services.html">See all services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap split">
+    <div>
+      <h2>Why {{ business.name }}</h2>
+      <div class="grid" style="gap:1.6rem;margin-top:1.6rem">
+        {% for item in copy.differentiators %}
+        <div class="feature">
+          <span class="feature-mark" aria-hidden="true">{{ loop.index }}</span>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.body }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="info-panel">
+      <h3 style="margin-top:0">Get in touch</h3>
+      <dl style="margin:0">
+        {% if business.phone %}
+        <div class="info-row"><dt>Phone</dt><dd><a href="tel:{{ business.phone_href }}">{{ business.phone }}</a></dd></div>
+        {% endif %}
+        {% if show_email %}
+        <div class="info-row"><dt>Email</dt><dd><a href="mailto:{{ business.email }}">{{ business.email }}</a></dd></div>
+        {% endif %}
+        {% if business.address %}
+        <div class="info-row"><dt>Address</dt><dd>{{ business.address }}</dd></div>
+        {% endif %}
+      </dl>
+      {% if business.hours %}
+      <h3 style="margin:1.6rem 0 .7rem">Hours</h3>
+      <ul class="hours">
+        {% for day, time in business.hours.items() %}
+        <li><span class="day">{{ day }}</span><span class="time">{{ time }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if business.phone_href %}
+      <a class="btn btn--brand btn--block" style="margin-top:1.4rem" href="tel:{{ business.phone_href }}">Call {{ business.phone }}</a>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% if map_query %}
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2>Find Us</h2>
+      <p class="lead">{{ business.name }} is located at {{ business.address }}. We serve {{ business.locality }} and the surrounding area.</p>
+      {% if business.phone_href %}
+      <a class="btn btn--outline" href="tel:{{ business.phone_href }}">Call for directions</a>
+      {% endif %}
+    </div>
+    <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Map showing the location of {{ business.name }}"
+            src="https://www.google.com/maps?q={{ map_query }}&output=embed"></iframe>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block cta_title %}Ready when you are{% endblock %}

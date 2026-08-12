@@ -1,0 +1,175 @@
+{% extends "_base.html" %}
+{% set page = 'search' %}
+{% block title %}Find Leads | Prospector{% endblock %}
+
+{% block content %}
+<div class="grid cols-4" style="margin-bottom:1.4rem">
+  <div class="stat"><div class="n">{{ stats.prospects }}</div><div class="l">Prospects</div></div>
+  <div class="stat"><div class="n">{{ stats.by_stage.get('site_built', 0) }}</div><div class="l">Sites built</div></div>
+  <div class="stat"><div class="n">{{ stats.by_stage.get('contacted', 0) }}</div><div class="l">Contacted</div></div>
+  <div class="stat">
+    <div class="n">${{ '{:,}'.format(stats.sold * price) }}</div>
+    <div class="l">Sold ({{ stats.sold }} &times; ${{ price }})</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h1>Find businesses without a website</h1>
+  <p class="muted small" style="margin-top:-.3rem">
+    Searches the selected directories, then checks every result to see whether a
+    working website actually exists.
+  </p>
+
+  <form id="searchForm" style="margin-top:1.2rem">
+    <div class="row">
+      <div class="field">
+        <label for="category">Business type</label>
+        <input id="category" name="category" type="text" required
+               placeholder="plumbers, hair salon, auto repair..." list="categoryHints">
+        <datalist id="categoryHints">
+          <option>plumbers</option><option>electricians</option><option>hvac</option>
+          <option>roofing</option><option>landscaping</option><option>hair salon</option>
+          <option>nail salon</option><option>barber shop</option><option>auto repair</option>
+          <option>restaurants</option><option>bakery</option><option>dentist</option>
+          <option>chiropractor</option><option>pet grooming</option><option>house cleaning</option>
+          <option>painters</option><option>flooring</option><option>towing</option>
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input id="location" name="location" type="text" required placeholder="Tulsa, OK">
+      </div>
+      <div class="field" style="flex:0 1 130px">
+        <label for="limit">Max results</label>
+        <input id="limit" name="limit" type="number" value="60" min="10" max="200">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Sources</label>
+      {% for source in sources %}
+      <div class="checkline">
+        <input type="checkbox" name="sources" value="{{ source.name }}"
+               id="src-{{ source.name }}" {% if source.ready %}checked{% endif %}>
+        <label for="src-{{ source.name }}" style="margin:0;font-weight:500">
+          {{ source.label }}
+          {% if source.ready %}
+            <span class="tag good">{{ source.reason }}</span>
+          {% else %}
+            <span class="tag cool">{{ source.reason }}</span>
+          {% endif %}
+        </label>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="checkline" style="margin-bottom:1rem">
+      <input type="checkbox" name="verify" id="verify" checked>
+      <label for="verify" style="margin:0;font-weight:500">
+        Verify websites (recommended &mdash; catches dead sites and unlisted ones)
+      </label>
+    </div>
+
+    <button class="btn" type="submit" id="goBtn">Find leads</button>
+    <span class="muted small" style="margin-left:.7rem">Usually 30&ndash;120 seconds.</span>
+  </form>
+
+  <div id="jobBox" style="display:none;margin-top:1.2rem">
+    <div class="console" id="jobLog"></div>
+    <div id="jobResult" style="margin-top:.9rem"></div>
+  </div>
+</div>
+
+{% if llm == 'none' %}
+<div class="notice info" style="margin-top:1.2rem">
+  <strong>Copy mode: templates.</strong> Sites will use built-in per-trade copy &mdash;
+  free, offline, and good enough to sell. To generate sharper copy, add an
+  <span class="mono">ANTHROPIC_API_KEY</span> or point
+  <span class="mono">OPENAI_BASE_URL</span> at any OpenAI-compatible endpoint. See Settings.
+</div>
+{% endif %}
+
+{% if recent %}
+<div class="panel">
+  <h2>Recent searches</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Search</th><th>Sources</th><th>Found</th><th>Prospects</th><th>When</th></tr></thead>
+      <tbody>
+        {% for row in recent %}
+        <tr>
+          <td><strong>{{ row.category }}</strong> in {{ row.location }}</td>
+          <td class="muted small">{{ row.sources }}</td>
+          <td>{{ row.found }}</td>
+          <td><span class="score">{{ row.prospects }}</span></td>
+          <td class="muted small">{{ row.ran_at[:16].replace('T', ' ') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+const form = document.getElementById('searchForm');
+const goBtn = document.getElementById('goBtn');
+const jobBox = document.getElementById('jobBox');
+const jobLog = document.getElementById('jobLog');
+const jobResult = document.getElementById('jobResult');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const data = new FormData(form);
+  if (!data.getAll('sources').length) {
+    jobBox.style.display = 'block';
+    jobResult.innerHTML = '<div class="notice warn">Select at least one source.</div>';
+    return;
+  }
+  data.set('verify', form.verify.checked ? 'true' : 'false');
+
+  goBtn.disabled = true;
+  goBtn.innerHTML = '<span class="spinner"></span> Searching';
+  jobBox.style.display = 'block';
+  jobLog.textContent = '';
+  jobResult.innerHTML = '';
+
+  let start;
+  try {
+    const res = await fetch('/api/search', { method: 'POST', body: data });
+    if (!res.ok) {
+      const detail = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(detail.detail || 'Search could not be started');
+    }
+    start = await res.json();
+  } catch (err) {
+    goBtn.disabled = false;
+    goBtn.textContent = 'Find leads';
+    jobResult.innerHTML = `<div class="notice err">${err.message}</div>`;
+    return;
+  }
+
+  pollJob(start.job_id, jobLog, (job) => {
+    goBtn.disabled = false;
+    goBtn.textContent = 'Find leads';
+    if (job.status === 'error') {
+      jobResult.innerHTML = `<div class="notice err"><strong>Search failed:</strong> ${job.error}</div>`;
+      return;
+    }
+    const r = job.result || {};
+    let html = `<div class="notice info">
+      <strong>${r.prospects} prospects</strong> out of ${r.found} businesses checked
+      &mdash; ${r.new} new, ${r.updated} already known.
+      <a href="/leads" class="btn sm" style="margin-left:.6rem">View leads</a>
+    </div>`;
+    if (r.errors && r.errors.length) {
+      html += `<div class="notice warn"><strong>Some sources had trouble:</strong><ul style="margin:.4rem 0 0 1rem">`
+           + r.errors.map(e => `<li>${e}</li>`).join('') + `</ul></div>`;
+    }
+    jobResult.innerHTML = html;
+  });
+});
+</script>
+{% endblock %}

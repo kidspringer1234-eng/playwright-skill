@@ -1,0 +1,109 @@
+{% extends "_base.html" %}
+{% set page = 'settings' %}
+{% block title %}Settings | Prospector{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <h1>Settings</h1>
+  <p class="muted small" style="margin-top:-.3rem">
+    All configuration comes from environment variables or the
+    <span class="mono">.env</span> file, so nothing sensitive is stored in the app.
+    Restart the server after editing.
+  </p>
+</div>
+
+<div class="panel">
+  <h2>Lead sources</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Source</th><th>Status</th><th>How to enable</th></tr></thead>
+      <tbody>
+        {% for source in sources %}
+        <tr>
+          <td><strong>{{ source.label }}</strong></td>
+          <td>
+            {% if source.ready %}<span class="tag good">{{ source.reason }}</span>
+            {% else %}<span class="tag warn">{{ source.reason }}</span>{% endif %}
+          </td>
+          <td class="small muted">
+            {% if source.name == 'google_places' %}
+              Best coverage and most reliable phone data. Create a key in Google Cloud,
+              enable <em>Places API (New)</em>, then set
+              <span class="mono">GOOGLE_PLACES_API_KEY</span>.
+            {% elif source.name == 'yellowpages' %}
+              Works with no key. Keep the request delay humane or you will be blocked.
+            {% elif source.name == 'openstreetmap' %}
+              Works with no key. Thinner coverage of small businesses, but free forever.
+            {% elif source.name == 'yelp' %}
+              Set <span class="mono">YELP_API_KEY</span> (free, 500 calls/day) for the
+              Fusion API. Without it the scraper is usually blocked. Note Fusion does not
+              expose the business website &mdash; the verifier determines that itself.
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Website copy</h2>
+  <p>
+    Current mode:
+    {% if llm == 'none' %}<span class="tag cool">templates (free, offline)</span>
+    {% else %}<span class="tag good">{{ llm }}</span>{% endif %}
+  </p>
+  <p class="muted small">
+    Template copy is deterministic, costs nothing and is good enough to sell. An LLM
+    writes sharper prose for a fraction of a cent per site. Set either
+    <span class="mono">ANTHROPIC_API_KEY</span>, or
+    <span class="mono">OPENAI_BASE_URL</span> (plus <span class="mono">OPENAI_API_KEY</span>
+    if the endpoint needs one) to use any OpenAI-compatible endpoint &mdash; including a
+    local gateway, which costs nothing to run.
+  </p>
+</div>
+
+<div class="panel">
+  <h2>Your details</h2>
+  <p class="muted small">These appear in the generated pitch scripts and handover docs.</p>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        <tr><th style="width:230px">Your business name</th>
+          <td>{{ cfg.agency_name or '<span class="muted">not set — PROSPECTOR_AGENCY_NAME</span>'|safe }}</td></tr>
+        <tr><th>Your phone</th>
+          <td>{{ cfg.agency_phone or '<span class="muted">not set — PROSPECTOR_AGENCY_PHONE</span>'|safe }}</td></tr>
+        <tr><th>Your email</th>
+          <td>{{ cfg.agency_email or '<span class="muted">not set — PROSPECTOR_AGENCY_EMAIL</span>'|safe }}</td></tr>
+        <tr><th>Price you quote</th><td>${{ cfg.price }} <span class="muted small">(PROSPECTOR_PRICE)</span></td></tr>
+        <tr><th>Contact-form endpoint</th>
+          <td>{{ cfg.formspree_id or '<span class="muted">not set — forms fall back to mailto:</span>'|safe }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Scraping behaviour</h2>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        <tr><th style="width:230px">Delay between requests</th>
+          <td>{{ cfg.scrape_delay_min }}&ndash;{{ cfg.scrape_delay_max }}s
+            <span class="muted small">(PROSPECTOR_DELAY_MIN / _MAX)</span></td></tr>
+        <tr><th>Max pages per source</th><td>{{ cfg.max_pages }} <span class="muted small">(PROSPECTOR_MAX_PAGES)</span></td></tr>
+        <tr><th>Verify websites</th>
+          <td>{% if cfg.verify_websites %}<span class="tag good">on</span>{% else %}<span class="tag warn">off</span>{% endif %}
+            <span class="muted small">(PROSPECTOR_VERIFY_SITES)</span></td></tr>
+        <tr><th>Output folder</th><td class="mono small">{{ cfg.out_dir }}</td></tr>
+        <tr><th>Database</th><td class="mono small">{{ cfg.db_path }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notice warn" style="margin-top:1rem">
+    <strong>Do not set the delay to zero.</strong> Yellow Pages will stop serving you
+    within the hour and the source becomes useless. If you start seeing blocks, raise it.
+  </div>
+</div>
+{% endblock %}

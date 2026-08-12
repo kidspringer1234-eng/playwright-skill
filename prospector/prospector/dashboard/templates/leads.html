@@ -1,0 +1,177 @@
+{% extends "_base.html" %}
+{% set page = 'leads' %}
+{% block title %}Leads | Prospector{% endblock %}
+
+{% macro heat_tag(lead) %}
+  {% if lead.heat >= 80 %}<span class="tag hot">{{ lead.heat }}</span>
+  {% elif lead.heat >= 55 %}<span class="tag warm">{{ lead.heat }}</span>
+  {% else %}<span class="tag cool">{{ lead.heat }}</span>{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="panel">
+  <h1>Leads</h1>
+  <form method="get" class="row" style="margin-top:.8rem;align-items:flex-end">
+    <div class="field" style="margin:0">
+      <label for="q">Search</label>
+      <input id="q" name="q" type="text" value="{{ filters.q }}" placeholder="name or phone">
+    </div>
+    <div class="field" style="margin:0;flex:0 1 180px">
+      <label for="status">Why they're a lead</label>
+      <select id="status" name="status">
+        <option value="">Any</option>
+        {% for s in [WebStatus.DEAD, WebStatus.PARKED, WebStatus.NONE, WebStatus.SOCIAL_ONLY, WebStatus.DIRECTORY] %}
+        <option value="{{ s.value }}" {% if filters.status == s.value %}selected{% endif %}>{{ s.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field" style="margin:0;flex:0 1 170px">
+      <label for="stage">Stage</label>
+      <select id="stage" name="stage">
+        <option value="">Any</option>
+        {% for s in PipelineStage %}
+        <option value="{{ s.value }}" {% if filters.stage == s.value %}selected{% endif %}>{{ s.value.replace('_',' ')|title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field" style="margin:0;flex:0 1 160px">
+      <label for="city">City</label>
+      <select id="city" name="city">
+        <option value="">Any</option>
+        {% for c in stats.cities %}
+        <option value="{{ c }}" {% if filters.city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div style="flex:0 0 auto"><button class="btn" type="submit">Filter</button></div>
+    <div style="flex:0 0 auto"><a class="btn ghost" href="/leads">Clear</a></div>
+  </form>
+</div>
+
+{% if leads %}
+<div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem">
+    <h2 style="margin:0">{{ leads|length }} lead{{ '' if leads|length == 1 else 's' }}</h2>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="btn sm" id="batchBtn">Build sites for top 10</button>
+      <a class="btn sm ghost" href="/export.csv{% if filters.stage %}?stage={{ filters.stage }}{% endif %}">Export CSV</a>
+    </div>
+  </div>
+
+  <div id="batchBox" style="display:none;margin-bottom:1rem">
+    <div class="console" id="batchLog"></div>
+    <div id="batchResult" style="margin-top:.7rem"></div>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Score</th><th>Business</th><th>Contact</th><th>Location</th>
+          <th>Why they're a lead</th><th>Rating</th><th>Stage</th><th>Site</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for lead in leads %}
+        <tr>
+          <td>{{ heat_tag(lead) }}</td>
+          <td>
+            <a href="/leads/{{ lead.fingerprint }}"><strong>{{ lead.name }}</strong></a>
+            <div class="muted small">{{ lead.primary_category }}</div>
+          </td>
+          <td>
+            {% if lead.phone %}<div class="mono">{{ lead.phone }}</div>{% else %}<span class="muted small">no phone</span>{% endif %}
+            {% if lead.owner_name %}<div class="muted small">{{ lead.owner_name }}</div>{% endif %}
+          </td>
+          <td class="small">
+            {{ lead.city }}{% if lead.state %}, {{ lead.state }}{% endif %}
+            {% if lead.street %}<div class="muted">{{ lead.street }}</div>{% endif %}
+          </td>
+          <td>
+            <span class="tag {% if lead.web_status.heat >= 90 %}hot{% elif lead.web_status.heat >= 65 %}warm{% else %}cool{% endif %}">
+              {{ lead.web_status.label }}
+            </span>
+            {% if lead.web_note %}<div class="muted small" style="margin-top:.25rem">{{ lead.web_note }}</div>{% endif %}
+          </td>
+          <td class="small">
+            {% if lead.rating %}{{ lead.rating }}{% if lead.review_count %} <span class="muted">({{ lead.review_count }})</span>{% endif %}
+            {% else %}<span class="muted">&mdash;</span>{% endif %}
+          </td>
+          <td><span class="tag {% if lead.stage.value == 'sold' %}good{% else %}cool{% endif %}">{{ lead.stage.value.replace('_',' ') }}</span></td>
+          <td>
+            {% if lead.site_url %}<a class="btn sm ghost" href="{{ lead.site_url }}" target="_blank" rel="noopener">Preview</a>
+            {% else %}<span class="muted small">&mdash;</span>{% endif %}
+          </td>
+          <td><a class="btn sm" href="/leads/{{ lead.fingerprint }}">Open</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="panel">
+  <h2>No leads yet</h2>
+  <p class="muted">
+    {% if filters.q or filters.status or filters.stage or filters.city %}
+      Nothing matches those filters. <a href="/leads">Clear them</a> to see everything.
+    {% else %}
+      Run a search to find businesses without websites.
+    {% endif %}
+  </p>
+  <a class="btn" href="/">Find leads</a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+const batchBtn = document.getElementById('batchBtn');
+if (batchBtn) {
+  batchBtn.addEventListener('click', async () => {
+    const box = document.getElementById('batchBox');
+    const log = document.getElementById('batchLog');
+    const out = document.getElementById('batchResult');
+    batchBtn.disabled = true;
+    batchBtn.innerHTML = '<span class="spinner"></span> Building';
+    box.style.display = 'block';
+    log.textContent = '';
+    out.innerHTML = '';
+
+    const data = new FormData();
+    data.set('limit', '10');
+    {% if filters.status %}data.set('status', '{{ filters.status }}');{% endif %}
+    {% if filters.stage %}data.set('stage', '{{ filters.stage }}');{% endif %}
+    {% if filters.city %}data.set('city', '{{ filters.city }}');{% endif %}
+
+    let start;
+    try {
+      const res = await fetch('/api/build-batch', { method: 'POST', body: data });
+      if (!res.ok) {
+        const detail = await res.json().catch(() => ({ detail: res.statusText }));
+        throw new Error(detail.detail || 'Could not start the batch');
+      }
+      start = await res.json();
+    } catch (err) {
+      batchBtn.disabled = false;
+      batchBtn.textContent = 'Build sites for top 10';
+      out.innerHTML = `<div class="notice err">${err.message}</div>`;
+      return;
+    }
+
+    pollJob(start.job_id, log, (job) => {
+      batchBtn.disabled = false;
+      batchBtn.textContent = 'Build sites for top 10';
+      if (job.status === 'error') {
+        out.innerHTML = `<div class="notice err">${job.error}</div>`;
+        return;
+      }
+      const r = job.result || {};
+      out.innerHTML = `<div class="notice info"><strong>${r.built} sites built</strong>`
+        + (r.failed ? `, ${r.failed} failed` : '')
+        + ` &mdash; <a href="">reload to see previews</a></div>`;
+    });
+  });
+}
+</script>
+{% endblock %}

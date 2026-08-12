@@ -1,0 +1,72 @@
+{% extends "_layout.html" %}
+{% block title %}About | {{ business.name }}{% endblock %}
+{% block description %}About {{ business.name }}{% if business.city %}, a local business serving {{ business.locality }}{% endif %}.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumb">Home / About</p>
+    <h1>About {{ business.name }}</h1>
+    <p>{{ copy.tagline }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      {% for paragraph in copy.about_paragraphs %}
+      <p{% if loop.first %} class="lead"{% endif %}>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+
+    <aside class="info-panel">
+      <h3 style="margin-top:0">At a Glance</h3>
+      <dl style="margin:0">
+        <div class="info-row"><dt>Business</dt><dd>{{ business.name }}</dd></div>
+        {% if business.primary_category %}
+        <div class="info-row"><dt>Trade</dt><dd>{{ business.primary_category }}</dd></div>
+        {% endif %}
+        {% if business.locality %}
+        <div class="info-row"><dt>Area</dt><dd>{{ business.locality }}</dd></div>
+        {% endif %}
+        {% if business.years_in_business %}
+        <div class="info-row"><dt>Est.</dt><dd>{{ business.years_in_business }} years in business</dd></div>
+        {% endif %}
+        {% if business.rating %}
+        <div class="info-row"><dt>Rating</dt><dd>{{ business.rating }} / 5{% if business.review_count %} ({{ business.review_count }} reviews){% endif %}</dd></div>
+        {% endif %}
+        {% if business.phone %}
+        <div class="info-row"><dt>Phone</dt><dd><a href="tel:{{ business.phone_href }}">{{ business.phone }}</a></dd></div>
+        {% endif %}
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:2.4rem">
+      <h2>What You Can Expect</h2>
+    </div>
+    <div class="grid grid--3">
+      {% for item in copy.differentiators %}
+      <article class="card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if business.categories %}
+<section class="section">
+  <div class="wrap center">
+    <h2>Areas of Work</h2>
+    <p class="lead">{{ business.categories | join(' · ') }}</p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block cta_title %}We would be glad to help{% endblock %}

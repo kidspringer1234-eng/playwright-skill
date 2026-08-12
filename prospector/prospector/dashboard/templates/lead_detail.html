@@ -1,0 +1,214 @@
+{% extends "_base.html" %}
+{% set page = 'leads' %}
+{% block title %}{{ lead.name }} | Prospector{% endblock %}
+
+{% block content %}
+<p class="small"><a href="/leads">&larr; Back to leads</a></p>
+
+<div class="panel">
+  <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-start">
+    <div>
+      <h1 style="margin-bottom:.2rem">{{ lead.name }}</h1>
+      <p class="muted" style="margin:0">
+        {{ lead.primary_category }}{% if lead.locality %} &middot; {{ lead.locality }}{% endif %}
+        &middot; found via {{ lead.source or 'unknown source' }}
+      </p>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:2rem;font-weight:700;line-height:1">{{ lead.heat }}</div>
+      <div class="muted small">lead score</div>
+    </div>
+  </div>
+
+  <div class="notice {% if lead.web_status.heat >= 90 %}err{% elif lead.web_status.heat >= 65 %}warn{% else %}info{% endif %}"
+       style="margin-top:1.1rem">
+    <strong>{{ lead.web_status.label }}</strong>
+    {% if lead.web_note %} &mdash; {{ lead.web_note }}{% endif %}
+    {% if lead.listed_url %}
+    <div class="small" style="margin-top:.35rem">
+      Listed URL: <a href="{{ lead.listed_url }}" target="_blank" rel="noopener nofollow">{{ lead.listed_url }}</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid cols-2">
+  <div class="panel">
+    <h2>Contact</h2>
+    <table>
+      <tbody>
+        <tr><th style="width:110px">Phone</th>
+          <td>{% if lead.phone %}<a class="mono" href="tel:{{ lead.phone_href }}">{{ lead.phone }}</a>{% else %}<span class="muted">not listed</span>{% endif %}</td></tr>
+        <tr><th>Owner</th><td>{{ lead.owner_name or '—' }}</td></tr>
+        <tr><th>Email</th>
+          <td>
+            {% if lead.email %}{{ lead.email }}
+              {% if email_is_guess %}<span class="tag warn" style="margin-left:.4rem">unverified guess</span>{% endif %}
+            {% else %}<span class="muted">not published</span>{% endif %}
+          </td></tr>
+        <tr><th>Address</th><td>{{ lead.address or '—' }}</td></tr>
+        <tr><th>Rating</th>
+          <td>{% if lead.rating %}{{ lead.rating }} / 5{% if lead.review_count %} <span class="muted">({{ lead.review_count }} reviews)</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+        {% if lead.years_in_business %}
+        <tr><th>Established</th><td>{{ lead.years_in_business }} years</td></tr>
+        {% endif %}
+        {% if lead.social_links %}
+        <tr><th>Social</th><td>{% for link in lead.social_links %}<a href="{{ link }}" target="_blank" rel="noopener nofollow" class="small">{{ link }}</a><br>{% endfor %}</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+    {% if email_is_guess %}
+    <p class="muted small" style="margin-top:.8rem">
+      That email was inferred from their domain, not published. Treat it as a
+      guess &mdash; phone is the reliable channel for this market.
+    </p>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <h2>Pipeline</h2>
+    <form id="updateForm">
+      <div class="field">
+        <label for="stage">Stage</label>
+        <select id="stage" name="stage">
+          {% for s in PipelineStage %}
+          <option value="{{ s.value }}" {% if lead.stage == s %}selected{% endif %}>{{ s.value.replace('_',' ')|title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="owner_name">Owner name</label>
+        <input id="owner_name" name="owner_name" type="text" value="{{ lead.owner_name }}" placeholder="if you learn it on the call">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="{{ lead.email }}" placeholder="if you get it">
+      </div>
+      <div class="field">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" placeholder="Called Tuesday, asked me to call back Friday...">{{ lead.notes }}</textarea>
+      </div>
+      <button class="btn" type="submit">Save</button>
+      <span id="saveMsg" class="small muted" style="margin-left:.6rem"></span>
+    </form>
+  </div>
+</div>
+
+<div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+    <div>
+      <h2 style="margin-bottom:.2rem">Website</h2>
+      <p class="muted small" style="margin:0">
+        Theme: <strong>{{ theme.label }}</strong> &mdash; chosen from their trade.
+      </p>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      {% if site_ready %}
+      <a class="btn ghost" href="{{ lead.site_url }}" target="_blank" rel="noopener">Open preview</a>
+      {% endif %}
+      <button class="btn" id="buildBtn">{% if site_ready %}Rebuild site{% else %}Build site{% endif %}</button>
+    </div>
+  </div>
+
+  <div id="buildBox" style="display:none;margin-top:1rem">
+    <div class="console" id="buildLog"></div>
+    <div id="buildResult" style="margin-top:.7rem"></div>
+  </div>
+
+  {% if site_ready %}
+  <div style="margin-top:1rem">
+    <iframe src="{{ lead.site_url }}" title="Website preview for {{ lead.name }}"
+            style="width:100%;height:620px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
+    <p class="muted small" style="margin-top:.5rem">
+      Files: <span class="mono">{{ lead.site_path }}</span>
+    </p>
+  </div>
+  {% endif %}
+</div>
+
+{% if pitch %}
+<div class="panel">
+  <h2>Pitch</h2>
+  <p class="muted small" style="margin-top:-.3rem">
+    Tailored to why this business is a lead ({{ lead.web_status.label|lower }}).
+  </p>
+  <pre class="md">{{ pitch }}</pre>
+</div>
+{% endif %}
+
+{% if handover %}
+<details class="md panel">
+  <summary>Client handover document (give them this after they pay)</summary>
+  <pre class="md" style="margin-top:.8rem">{{ handover }}</pre>
+</details>
+{% endif %}
+
+<div class="panel">
+  <h3>Danger zone</h3>
+  <button class="btn danger sm" id="deleteBtn">Delete this lead</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const fp = "{{ lead.fingerprint }}";
+
+document.getElementById('updateForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const msg = document.getElementById('saveMsg');
+  msg.textContent = 'Saving...';
+  try {
+    const res = await fetch(`/api/leads/${fp}/update`, {
+      method: 'POST', body: new FormData(event.target),
+    });
+    if (!res.ok) throw new Error(`save failed (${res.status})`);
+    msg.textContent = 'Saved.';
+    setTimeout(() => { msg.textContent = ''; }, 2500);
+  } catch (err) {
+    msg.textContent = err.message;
+  }
+});
+
+document.getElementById('buildBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('buildBtn');
+  const box = document.getElementById('buildBox');
+  const log = document.getElementById('buildLog');
+  const out = document.getElementById('buildResult');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Building';
+  box.style.display = 'block';
+  log.textContent = '';
+  out.innerHTML = '';
+
+  let start;
+  try {
+    const res = await fetch(`/api/leads/${fp}/build`, { method: 'POST' });
+    if (!res.ok) throw new Error(`could not start build (${res.status})`);
+    start = await res.json();
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'Build site';
+    out.innerHTML = `<div class="notice err">${err.message}</div>`;
+    return;
+  }
+
+  pollJob(start.job_id, log, (job) => {
+    btn.disabled = false;
+    btn.textContent = 'Rebuild site';
+    if (job.status === 'error') {
+      out.innerHTML = `<div class="notice err"><strong>Build failed:</strong> ${job.error}</div>`;
+      return;
+    }
+    out.innerHTML = `<div class="notice info">Site built.
+      <a href="${job.result.preview}" target="_blank" rel="noopener">Open it</a>
+      &mdash; <a href="">reload for the inline preview and pitch</a></div>`;
+  });
+});
+
+document.getElementById('deleteBtn').addEventListener('click', async () => {
+  if (!confirm('Delete this lead? The generated site folder stays on disk.')) return;
+  await fetch(`/api/leads/${fp}/delete`, { method: 'POST' });
+  window.location.href = '/leads';
+});
+</script>
+{% endblock %}
